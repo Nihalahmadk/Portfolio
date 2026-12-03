@@ -764,7 +764,10 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
 const CONFIG = {
   email: "nihalahmadkumanali@gmail.com",
   github: "https://github.com/Nihalahmadk",
-  formEndpoint: ""     /* e.g. a Formspree or Web3Forms URL – without it the form opens a pre-filled email */
+  /* EmailJS (emailjs.com): paste your three IDs here to send the contact form through EmailJS */
+  emailjs: { publicKey: "XusZ4BGdm5_Qyd15M", serviceId: "service_boe9y9k", templateId: "template_xktlw7s" },
+  /* Backup used while EmailJS is not set up: FormSubmit sends messages to this inbox */
+  formEndpoint: "https://formsubmit.co/ajax/nihalahmadkumanali@gmail.com"
 };
 
 const $ = s => document.querySelector(s);
@@ -896,6 +899,15 @@ document.querySelectorAll("[data-resume]").forEach(a => a.addEventListener("clic
   } catch { toast("The download was cancelled or blocked."); }
 }));
 
+/* EmailJS loader (only fetched when EmailJS is configured) */
+let ejPromise = null;
+const loadEmailJS = () => ejPromise || (ejPromise = new Promise((res, rej) => {
+  if (window.emailjs) return res(window.emailjs);
+  const sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js";
+  sc.onload = () => window.emailjs ? res(window.emailjs) : rej(new Error("EmailJS missing")); sc.onerror = () => { ejPromise = null; rej(new Error("EmailJS failed to load")); };
+  document.head.appendChild(sc);
+}));
+
 /* contact form */
 const f = $("#cform"), msg = $("#formMsg");
 const fields = [["cName","eName",v => v.trim().length > 1 || "Please enter your name."],["cEmail","eEmail",v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) || "Please enter a valid email address."],["cMsg","eMsg",v => v.trim().length > 9 || "Please write a short message (10+ characters)."]];
@@ -905,16 +917,39 @@ f.addEventListener("submit", async e => {
   if ($("#cHp").value) return;
   if (!check()) return;
   const data = { name: $("#cName").value.trim(), email: $("#cEmail").value.trim(), company: $("#cOrg").value.trim(), topic: $("#cType").value, message: $("#cMsg").value.trim() };
-  if (CONFIG.formEndpoint) {
+  const openMail = () => {
+    const subject = `${data.topic}: ${data.name}${data.company ? " (" + data.company + ")" : ""}`;
+    const body = `${data.message}\n\n${data.name}\n${data.email}${data.company ? "\n" + data.company : ""}`;
+    location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+  const EJ = CONFIG.emailjs || {};
+  if (EJ.publicKey && EJ.serviceId && EJ.templateId) {
     const btn = $("#cSend"); btn.disabled = true; btn.textContent = "Sending…";
-    try { const r = await fetch(CONFIG.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
-      if (!r.ok) throw 0; f.reset(); msg.className = "ok"; msg.textContent = "Thanks, your message was sent. I'll get back to you soon.";
-    } catch { msg.className = "bad"; msg.textContent = "Sending failed. Please email " + CONFIG.email + " directly."; }
+    try {
+      const lib = await loadEmailJS();
+      await lib.send(EJ.serviceId, EJ.templateId, { name: data.name, email: data.email, from_name: data.name, reply_to: data.email, company: data.company || "-", title: data.topic, topic: data.topic, message: data.message, time: new Date().toLocaleString() }, { publicKey: EJ.publicKey });
+      f.reset(); msg.className = "ok"; msg.textContent = "Thanks! Your message has been sent. I'll get back to you soon.";
+    } catch (err) {
+      msg.className = "bad"; msg.textContent = "Couldn't send from here. Opening your email app instead; you can also write to " + CONFIG.email + ".";
+      openMail();
+    }
     btn.disabled = false; btn.textContent = "Send message"; return;
   }
-  const subject = `${data.topic}: ${data.name}${data.company ? " (" + data.company + ")" : ""}`;
-  const body = `${data.message}\n\n${data.name}\n${data.email}${data.company ? "\n" + data.company : ""}`;
-  location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  if (CONFIG.formEndpoint) {
+    const btn = $("#cSend"); btn.disabled = true; btn.textContent = "Sending…";
+    try {
+      const r = await fetch(CONFIG.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ name: data.name, email: data.email, company: data.company || "-", topic: data.topic, message: data.message, _subject: `Portfolio: ${data.topic} from ${data.name}`, _replyto: data.email, _template: "table", _captcha: "false" }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) === "false") throw new Error(j.message || "failed");
+      f.reset(); msg.className = "ok"; msg.textContent = "Thanks! Your message has been sent. I'll get back to you soon.";
+    } catch (err) {
+      msg.className = "bad"; msg.textContent = "Couldn't send from here. Opening your email app instead; you can also write to " + CONFIG.email + ".";
+      openMail();
+    }
+    btn.disabled = false; btn.textContent = "Send message"; return;
+  }
+  openMail();
   msg.className = "ok"; msg.textContent = "Your email app should open with the message filled in. If it doesn't, write to " + CONFIG.email + ".";
 });
 
