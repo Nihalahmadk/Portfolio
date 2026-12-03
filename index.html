@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nihal Kumanali</title>
+<meta name="description" content="Nihal Kumanali, Embedded Software Engineer (preferred location: Pune, Maharashtra). Embedded C/C++ firmware for STM32, ARM Cortex-M and ESP32, FreeRTOS, CAN, Modbus RTU, RS485 and hardware-software integration.">
+<meta name="keywords" content="Embedded Software Engineer, Firmware Developer, STM32, ARM Cortex-M, ESP32, FreeRTOS, CAN, Modbus RTU, RS485, Embedded C, Pune">
+<meta name="author" content="Nihal Kumanali">
+<meta name="theme-color" content="#0a0a0b">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Nihal Kumanali, Embedded Software Engineer">
+<meta property="og:description" content="Firmware for STM32 and ESP32, FreeRTOS, industrial communication and hardware-software integration.">
+<meta property="og:image" content="assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='6' width='20' height='20' rx='3' fill='%23111113' stroke='%23d9bf8c' stroke-width='2'/%3E%3Cpath d='M10 2v4M16 2v4M22 2v4M10 26v4M16 26v4M22 26v4M2 10h4M2 16h4M2 22h4M26 10h4M26 16h4M26 22h4' stroke='%23d9bf8c' stroke-width='2'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Nihal Kumanali","jobTitle":"Embedded Software Engineer","worksFor":{"@type":"Organization","name":"ElectroSal Hi-Tech Pvt. Ltd."},"address":{"@type":"PostalAddress","addressLocality":"Pune","addressCountry":"IN"},"email":"mailto:nihalahmadkumanali@gmail.com","sameAs":["https://www.linkedin.com/in/nihal-kumanali","https://github.com/Nihalahmadk"],"alumniOf":"Hirasugar Institute of Technology","knowsAbout":["Embedded C","C++","STM32","ARM Cortex-M","ESP32","FreeRTOS","CAN","Modbus RTU","RS485","Firmware debugging"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  premium, confident engineering professional
+   IDEA   obsidian instrument panel: a premium board that boots up, champagne-gold traces carry signal between sections
+   PICTURE cinematic suited portrait on the right of the hero, fading into the obsidian ground; bench photo in About
+   COLOUR obsidian black and pearl white sections alternate; champagne gold accent ties them; dark instrument panels sit on pearl
+   TYPE   Sora for display, IBM Plex Sans for text, IBM Plex Mono for readouts and diagrams
+   LAYOUT laptop: headline on the dark left of the photo; phone: photo, headline, actions, indicators */
+:root{color-scheme:dark;--bg:#0a0a0b;--bg2:#0e0e10;--panel:#141416;--line:#222225;--line2:#2f2e2b;--ink:#f4f1ea;--mute:#aaa69c;--dim:#827d73;--cy:#d9bf8c;--tl:#c8c2b4;--cyd:#7a6440;--warn:#c9876b;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}a{color:var(--cy)}
+h1,h2,h3{font-family:Sora,"IBM Plex Sans",system-ui,sans-serif;line-height:1.08;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,44px);font-weight:700}
+h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
+p{margin:0 0 14px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(56px,7vw,104px);padding-inline:max(5vw,16px);position:relative}
+.lede{color:var(--mute);font-size:17px;max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border-radius:8px;font:600 15px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer;border:1px solid var(--line2);background:transparent;color:var(--ink);transition:background .2s,border-color .2s,transform .2s}
+.btn:hover{border-color:var(--cy);background:rgba(217,191,140,.06)}
+.btn.pri{background:var(--cy);border-color:var(--cy);color:#17120a}
+.btn.pri:hover{background:#efdcb4}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.btn svg{width:18px;height:18px;flex:none}
+.tag{display:inline-block;font:500 13px/1 var(--mono);padding:7px 10px;border:1px solid var(--line2);border-radius:5px;color:#efe7d6;background:rgba(217,191,140,.04);white-space:nowrap}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:44px}
+.sec-head .lede{margin:0}
+@media(max-width:820px){.sec-head{grid-template-columns:minmax(0,1fr)}}
+svg text{font-family:var(--mono)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.prog{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--tl),var(--cy));box-shadow:0 0 10px var(--cy);z-index:60}
+.glowc{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(217,191,140,.07),transparent 65%);transform:translate(-50%,-50%);left:-500px;top:-500px}
+@media(hover:none){.glowc{display:none}}
+var{font:inherit;color:inherit}
+.spot{position:relative;isolation:isolate}
+.spot::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(217,191,140,.10),transparent 60%);z-index:-1}
+.spot:hover::before{opacity:1}
+
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.boot{display:none}
+html.js-boot .boot{display:grid;position:fixed;inset:0;z-index:200;place-items:center;background:radial-gradient(60% 60% at 50% 50%,#111113,#050505);animation:bootOut .6s cubic-bezier(.7,0,.2,1) 3.6s forwards}
+html.js-boot.booted .boot{animation:bootOut .7s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes bootOut{to{transform:translateY(-100%);visibility:hidden}}
+.boot-in{width:min(440px,86vw)}
+.boot-chip{display:flex;align-items:center;gap:14px;margin-bottom:18px;font:600 15px Sora,sans-serif;color:var(--ink)}
+.boot-chip svg{width:44px;height:44px;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.boot pre{margin:0 0 16px;min-height:9.5em;font:13px/1.6 var(--mono);color:var(--mute);white-space:pre-wrap}
+.boot pre b{color:var(--tl);font-weight:500}.boot pre em{color:var(--cy);font-style:normal}
+.boot-bar{height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.boot-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),#efdcb4);box-shadow:0 0 12px var(--cy);transition:width .2s}
+.cur,.cur-r{position:fixed;left:0;top:0;pointer-events:none;z-index:150;border-radius:50%;opacity:0;transition:opacity .3s}
+.cur{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--cy)}
+.cur-r{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid rgba(217,191,140,.55);transition:opacity .3s,width .25s,height .25s,margin .25s,background .25s,border-color .25s}
+.cur-r.hov{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(217,191,140,.08);border-color:var(--cy)}
+html.has-cur .cur,html.has-cur .cur-r{opacity:1}
+html.has-cur,html.has-cur a,html.has-cur button,html.has-cur .pin{cursor:none}
+.sheen{background:linear-gradient(100deg,#f4f1ea 0%,#f4f1ea 38%,#efdcb4 48%,#fffaf0 50%,#efdcb4 52%,#f4f1ea 62%,#f4f1ea 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s ease-in-out 1s infinite}
+@keyframes sheen{0%{background-position:110% 0}55%,100%{background-position:-10% 0}}
+.trace{position:absolute;top:-1px;left:max(5vw,16px);right:max(5vw,16px);height:2px;pointer-events:none}
+.trace::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(217,191,140,.5) 15%,rgba(217,191,140,.5) 85%,transparent);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.4s cubic-bezier(.6,0,.2,1)}
+.trace::after{content:"";position:absolute;top:-3px;left:0;width:60px;height:8px;border-radius:8px;background:radial-gradient(closest-side,#fffaf0,rgba(217,191,140,.9) 40%,transparent);opacity:0;filter:blur(.3px)}
+.trace.on::before{transform:scaleX(1)}
+.trace.on::after{animation:zap 1.8s cubic-bezier(.6,0,.3,1) .2s}
+@keyframes zap{0%{left:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{left:calc(100% - 60px);opacity:0}}
+.trace i{position:absolute;top:-4px;width:10px;height:10px;border-radius:50%;border:2px solid var(--cy);background:var(--bg);opacity:0;transition:opacity .4s 1.2s}
+.trace i:first-child{left:12%}.trace i:last-child{right:12%}
+.trace.on i{opacity:1}
+.bigword{position:absolute;left:0;bottom:6%;white-space:nowrap;font:800 clamp(80px,15vw,230px)/1 Sora,sans-serif;color:transparent;-webkit-text-stroke:1px rgba(217,191,140,.13);letter-spacing:-.03em;pointer-events:none;z-index:0;user-select:none}
+.lab{overflow:hidden}.lab .wrap{position:relative;z-index:1}
+.scrollcue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;color:var(--dim);letter-spacing:.04em}
+.scrollcue span{width:22px;height:34px;border:1.5px solid rgba(217,191,140,.5);border-radius:12px;position:relative}
+.scrollcue span::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--cy);animation:wheel 1.8s ease-in-out infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(-3px)}30%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+@media(max-width:900px){.scrollcue{display:none}}
+.btn.pri{box-shadow:0 8px 30px -10px rgba(217,191,140,.6)}
+.card:hover,.duty:hover,.diagram:hover{border-color:rgba(217,191,140,.45)!important;box-shadow:0 20px 50px -30px rgba(217,191,140,.35)}
+::selection{background:rgba(217,191,140,.35);color:#fff}
+
+.pearl{--bg:#f7f4ee;--bg2:#f3efe7;--panel:#fffdf9;--line:#e5ded0;--line2:#d5cbb7;--ink:#141312;--mute:#4e4940;--dim:#857d6f;--cy:#a2803f;--tl:#7c6a48;background:var(--bg2)!important;color:var(--ink);border-color:var(--line)!important}
+.pearl.pearl2{background:#fbf9f5!important}
+.pearl .about-text p,.pearl .cs p,.pearl .cs li,.pearl.career .lede{color:#3b372f}
+.pearl .facts,.pearl .duty,.pearl .loc,.pearl .city,.pearl .interests span,.pearl .figs,.pearl .cs .two div,.pearl .kp a,.pearl .result div{box-shadow:0 1px 2px rgba(40,30,10,.05),0 14px 34px -22px rgba(70,52,20,.28)}
+.pearl .facts,.pearl .duty,.pearl .loc,.pearl .interests span,.pearl .cs .two div,.pearl .kp a{background:#fffdf9}
+.pearl .city{background:#f7f3ea}
+.pearl .figs{background:var(--line)}.pearl .figs div{background:#fffdf9}
+.pearl .tag{color:#3a3427;background:#fff;border-color:#ddd3c0}
+.pearl .pro{color:#6e5630;border-color:rgba(162,128,63,.45);background:rgba(162,128,63,.08)}
+.pearl .pro::before{background:#a2803f}
+.pearl .result div{border-color:rgba(162,128,63,.35);background:#fffdf9}
+.pearl .result b,.pearl .bar .v,.pearl .org{color:#8d6c33}
+.pearl .bar .t{background:#e9e2d4}
+.pearl .bar .t i{background:linear-gradient(90deg,#c9a764,#8d6c33)}
+.pearl .duty strong{color:#141312}
+.pearl .tl-body::before{background:var(--bg2);box-shadow:0 0 0 4px rgba(162,128,63,.12)}
+.pearl .labshot{border-color:#ddd3c0}
+.pearl .labshot figcaption{background:#f7f3ea}
+.pearl .diagram{border-color:#1c1c1e;box-shadow:0 30px 60px -35px rgba(20,15,5,.55)}
+.pearl .trace::before{background:linear-gradient(90deg,transparent,rgba(162,128,63,.55) 15%,rgba(162,128,63,.55) 85%,transparent)}
+.pearl .trace i{background:var(--bg2)}
+.pearl .duty:hover,.pearl .diagram:hover{border-color:rgba(162,128,63,.6)!important}
+.pearl ::selection{background:rgba(162,128,63,.3);color:#000}
+</style>
+<script>try{var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('nk-booted')){d.classList.add('js-boot')}}catch(e){}</script>
+</head>
+<body>
+<div class="boot" id="boot" aria-hidden="true"><div class="boot-in">
+  <div class="boot-chip"><svg viewBox="0 0 32 32"><rect x="6" y="6" width="20" height="20" rx="3" fill="#111113" stroke="#d9bf8c" stroke-width="1.4"/><path d="M10 2v4M16 2v4M22 2v4M10 26v4M16 26v4M22 26v4M2 10h4M2 16h4M2 22h4M26 10h4M26 16h4M26 22h4" stroke="#d9bf8c" stroke-width="1.4"/></svg>Nihal Kumanali · firmware</div>
+  <pre id="bootLog"></pre><div class="boot-bar"><i id="bootBar"></i></div></div></div>
+<div class="cur" id="cur" aria-hidden="true"></div><div class="cur-r" id="curR" aria-hidden="true"></div>
+<div class="prog" id="prog"></div><div class="glowc" id="glowc" aria-hidden="true"></div>
+
+<style>
+.nav{position:sticky;top:0;z-index:50;background:rgba(10,10,11,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inline:max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap}
+.logo svg{width:30px;height:30px}
+.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.links a{color:var(--mute);text-decoration:none;font-size:15px;padding:10px 12px;border-radius:6px}
+.links a:hover,.links a.on{color:var(--ink);background:rgba(255,255,255,.04)}
+.links a.on{box-shadow:inset 0 -2px 0 var(--cy)}
+.nav .btn{min-height:40px;padding:0 14px;font-size:14px}
+.menu{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line2);border-radius:8px;background:none;color:var(--ink);cursor:pointer}
+@media(max-width:960px){.menu{display:grid;place-items:center}.links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--bg2);border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 16px}.links.open{display:flex}.links a{padding:12px}.nav .btn.cv{display:none}}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Nihal Kumanali, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="6" width="20" height="20" rx="3" fill="#111113" stroke="#d9bf8c" stroke-width="1.6"/><path d="M10 2v4M16 2v4M22 2v4M10 26v4M16 26v4M22 26v4M2 10h4M2 16h4M2 22h4M26 10h4M26 16h4M26 22h4" stroke="#d9bf8c" stroke-width="1.6"/><text x="16" y="19.5" text-anchor="middle" font-size="8.5" font-weight="600" fill="#f4f1ea">NK</text></svg>
+      Nihal Kumanali
+    </a>
+    <button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+    <nav class="links" id="navLinks" aria-label="Sections">
+      <a href="#about">About</a><a href="#skills">Expertise</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#lab">Lab</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn cv" href="assets/Nihal_Kumanali_Resume.pdf" download data-resume>Resume</a>
+  </div>
+</header>
+
+<style>
+.net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.9}
+.hero .wrap{position:relative;z-index:1}
+.role{font:500 15px/1.4 var(--mono);color:var(--mute);margin:-8px 0 20px;min-height:1.4em}
+.role b{color:var(--cy);font-weight:500}.role i{display:inline-block;width:2px;height:1.05em;background:var(--cy);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero h1 .w{display:inline-block}
+.badge{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:rgba(18,18,20,.72);border:1px solid rgba(217,191,140,.3);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:13px;color:var(--mute);white-space:nowrap}
+.badge b{display:block;font:600 16px/1.2 var(--mono);color:var(--ink)}
+.badge svg{width:26px;height:26px;color:var(--cy);flex:none}
+.hero{padding-top:clamp(40px,6vw,96px);padding-bottom:clamp(40px,5vw,72px);overflow:hidden;min-height:min(100svh,940px);display:flex;align-items:center;background:var(--bg)}
+.hero>.wrap{width:100%}
+.hero-bg{position:absolute;top:0;bottom:0;right:0;width:min(50%,780px);z-index:0;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 26%),linear-gradient(180deg,#000 78%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,#000 26%),linear-gradient(180deg,#000 78%,transparent 100%);mask-composite:intersect}
+.hero-bg picture{display:block;height:100%}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;transform-origin:50% 30%;animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.0)}to{transform:scale(1.05)}}
+.hero-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 55% at 55% 35%,transparent 40%,rgba(10,10,11,.35) 100%)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 72% 40%,rgba(217,191,140,.09),transparent 70%);pointer-events:none}
+.net{-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 40%,transparent 62%);mask-image:linear-gradient(90deg,#000 0%,#000 40%,transparent 62%)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:stretch}
+.copy{max-width:640px}
+.hero h1>span{display:block}.hero h1>span+span{color:var(--mute);font-weight:600}
+.status{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:#f1e4c8;border:1px solid rgba(217,191,140,.35);background:rgba(217,191,140,.07);padding:8px 14px;border-radius:999px;margin-bottom:26px}
+.led{width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(200,194,180,.6);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(200,194,180,.55)}70%{box-shadow:0 0 0 9px rgba(200,194,180,0)}100%{box-shadow:0 0 0 0 rgba(200,194,180,0)}}
+.hero h1{font-size:clamp(36px,4.6vw,60px);font-weight:700;letter-spacing:-.025em;line-height:1.04;margin-bottom:22px;text-shadow:0 2px 24px rgba(0,0,0,.4)}
+.hero .lede{font-size:18px;margin-bottom:30px;color:#cbc6bc}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px}
+.ind{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ind div{background:rgba(16,16,18,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:16px 18px}
+.ind b{display:block;font-size:22px;font-weight:600;letter-spacing:-.01em}
+.ind small{color:var(--mute);font-size:14px}
+.ind i{font-style:normal;color:var(--cy)}
+.stage{position:relative;min-height:420px}
+.stage .b1{top:6%;left:-6%}.stage .b2{top:40%;left:auto;right:-3%}.stage .b3{top:70%;left:-8%}
+.scope{position:absolute;right:0;bottom:0;width:min(100%,360px);height:84px;border:1px solid rgba(217,191,140,.35);border-radius:8px;background:rgba(8,8,9,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow:hidden}
+.scope canvas{position:absolute;inset:0;width:100%;height:100%}
+.scope .ro{position:absolute;top:6px;left:10px;right:10px;display:flex;justify-content:space-between;font:500 13px/1 var(--mono);color:#e2cb9c;pointer-events:none}
+.ro .y{color:var(--warn)}
+@media(max-width:900px){.hero{display:block;min-height:0;padding-top:0}
+.hero-bg{position:relative;inset:auto;width:auto;height:clamp(380px,112vw,560px);margin-inline:calc(-1 * max(5vw,16px));margin-bottom:-60px;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 70%,transparent 100%)}
+.hero-bg img{object-position:50% 8%}
+.hero-bg::after{display:none}
+.net{display:none}.hero-grid{grid-template-columns:minmax(0,1fr)}.stage{display:none}}
+@media(max-width:600px){.ind b{font-size:19px}.ctas .btn{flex:1 1 auto;justify-content:center}}
+</style>
+<section class="band hero" id="top">
+  <div class="hero-bg"><picture><source media="(max-width:700px)" srcset="assets/portrait-suit-600.webp"><img src="assets/portrait-suit.webp" width="900" height="1055" alt="Portrait of Nihal Kumanali, Embedded Software Engineer" fetchpriority="high"></picture></div>
+  <canvas class="net" id="net" aria-hidden="true"></canvas>
+  <div class="scrollcue" aria-hidden="true"><span></span>Scroll</div>
+  <div class="wrap hero-grid">
+    <div class="copy">
+      <div class="status"><span class="led" aria-hidden="true"></span>Open to new opportunities</div>
+      <h1 id="h1"><span class="l1">Engineering Intelligent Systems.</span> <span>Building Reliable Embedded Solutions.</span></h1>
+      <p class="role" aria-label="Embedded Software Engineer, Firmware Developer, Embedded Systems and Industrial IoT">&gt; <b id="roleTxt">Embedded Software Engineer</b><i></i></p>
+      <p class="lede">I'm Nihal Kumanali, an Embedded Software Engineer specializing in Embedded C/C++, STM32-based firmware development, FreeRTOS and industrial communication systems. I enjoy transforming engineering requirements into reliable, efficient and practical embedded solutions.</p>
+      <div class="ctas">
+        <a class="btn pri" href="#projects">Explore My Work <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+        <a class="btn" href="assets/Nihal_Kumanali_Resume.pdf" download data-resume><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3v10M6 9l4 4 4-4M4 16h12"/></svg>Download Resume</a>
+        <a class="btn" href="#contact">Contact Me</a>
+      </div>
+      <div class="ind">
+        <div><b><span data-count="2">2</span> years</b><small>Embedded software, industry</small></div>
+        <div><b>STM32 <i>·</i> ESP32</b><small>FreeRTOS firmware, Cortex-M and ESP32</small></div>
+        <div><b>CAN <i>·</i> Modbus RTU</b><small>RS485, I2C, SPI, UART drivers</small></div>
+        <div><b>Pune, Maharashtra</b><small>Preferred base · open to Bengaluru, Hyderabad</small></div>
+      </div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="badge b1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><div><b>6+ tasks</b>FreeRTOS scheduling</div></div>
+      <div class="badge b2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 9h20M2 15h20"/><circle cx="7" cy="9" r="2"/><circle cx="17" cy="15" r="2"/></svg><div><b><span data-count="99.8" data-dec="1">99.8</span>%</b>Comms reliability, 8+ devices</div></div>
+      <div class="badge b3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><div><b>−<span data-count="35">35</span>%</b>Interrupt latency</div></div>
+      <div class="scope"><canvas id="scope"></canvas><div class="ro"><span>CH1 UART TX</span><span class="y">CH2 ADC</span></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.marq{border-block:1px solid var(--line);background:#070708;overflow:hidden;padding:16px 0}
+.marq .t{display:flex;gap:48px;width:max-content;animation:marq 38s linear infinite}
+.marq:hover .t{animation-play-state:paused}
+.marq span{display:inline-flex;align-items:center;gap:48px;font:500 16px var(--mono);color:var(--mute);white-space:nowrap}
+.marq span::after{content:"";width:7px;height:7px;background:var(--cy);transform:rotate(45deg);opacity:.7}
+@keyframes marq{to{transform:translateX(-50%)}}
+</style>
+<div class="marq" aria-hidden="true"><div class="t" id="marq"></div></div>
+
+<style>
+.about{background:var(--bg2);border-top:1px solid var(--line)}
+.about-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}
+.about-text p{font-size:17px;color:#e2ded6;max-width:66ch}
+.about-text h2{margin-bottom:28px}
+.facts{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:8px 22px;align-self:start}
+.facts dl{margin:0}
+.labshot{margin:14px 0 6px;border-radius:10px;overflow:hidden;border:1px solid var(--line2);position:relative}
+.labshot img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.labshot:hover img{transform:scale(1.05)}
+.labshot figcaption{font-size:13px;color:var(--mute);padding:10px 12px;background:var(--bg2)}
+.facts div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}
+.facts div:last-child{border:0}
+.facts dt{color:var(--dim);font-size:14px}
+.facts dd{margin:0;font-size:15px}
+.approach{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.approach div{border-top:2px solid var(--line2);padding-top:14px}
+.approach b{display:block;font-size:15px;margin-bottom:4px;color:var(--ink)}
+.approach span{color:var(--mute);font-size:15px}
+@media(max-width:900px){.about-grid{grid-template-columns:minmax(0,1fr)}.approach{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.approach{grid-template-columns:minmax(0,1fr)}.facts div{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section class="band about pearl" id="about">
+  <div class="wrap about-grid">
+    <div class="about-text">
+      <h2>I like working where the code meets the copper.</h2>
+      <p>I studied Electronics and Communication Engineering at Hirasugar Institute of Technology, and the part that stuck with me was the boundary between software and hardware: the moment a register write turns into a voltage on a pin, or an interrupt fires because a sensor saw something real. That is what pulled me into embedded systems.</p>
+      <p>Since January 2025 I have been an Embedded Software Engineer at ElectroSal Hi-Tech, writing Embedded C/C++ firmware for STM32 (ARM Cortex-M) and ESP32. Alongside three product projects there (an industrial control system, a power distribution monitor and a CAN-based parking assistance system), my day-to-day is FreeRTOS task design, peripheral drivers for ADC, timers, PWM and DMA, and communication drivers for CAN, Modbus RTU, RS485, I2C, SPI and UART that talk to industrial sensors and devices.</p>
+      <p>When something misbehaves, I go to the bench. I put a scope or logic analyzer on the bus, step through it over JTAG/SWD, and keep going until I can explain the root cause rather than mask the symptom. I work closely with hardware, QA and systems engineers through board bring-up and integration, because most real problems live in the gap between those teams.</p>
+      <p>Next, I want to contribute to more demanding embedded products: tighter real-time constraints, safety-relevant systems and connected devices, alongside engineers I can learn from.</p>
+    </div>
+    <aside class="facts" aria-label="Quick facts">
+      <figure class="labshot"><img src="assets/lab-bench.webp" width="1000" height="571" alt="Concept visual of an embedded debug workstation with a development board, oscilloscope and IDE" loading="lazy"><figcaption>Concept visual: an embedded debug workstation of the kind I work at.</figcaption></figure>
+      <dl>
+        <div><dt>Current role</dt><dd>Embedded Software Engineer, ElectroSal Hi-Tech Pvt. Ltd.</dd></div>
+        <div><dt>Experience</dt><dd>2 years, January 2025 to present</dd></div>
+        <div><dt>Core platforms</dt><dd>STM32, ARM Cortex-M, ESP32, PIC/AVR</dd></div>
+        <div><dt>Education</dt><dd>BE, Electronics and Communication Engineering, Hirasugar Institute of Technology (2021–2025)</dd></div>
+        <div><dt>Preferred location</dt><dd>Pune, Maharashtra, India</dd></div>
+        <div><dt>Mentoring</dt><dd>Mentored 2 junior engineers</dd></div>
+      </dl>
+    </aside>
+  </div>
+  <div class="wrap approach">
+    <div><b>Requirements first</b><span>Turn the spec into timing budgets, task priorities and interfaces before writing drivers.</span></div>
+    <div><b>Measure, don't guess</b><span>Scope, logic analyzer and debugger readings decide what gets changed.</span></div>
+    <div><b>Root cause, not workaround</b><span>A fix is done when the failure mode is understood and stops recurring.</span></div>
+    <div><b>Quality as a habit</b><span>Git, code reviews and Cppcheck on every change, not just before release.</span></div>
+  </div>
+</section>
+
+<style>
+.skills-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:stretch}
+.pinout{position:relative;border:1px solid var(--line);border-radius:14px;background:radial-gradient(circle at 50% 50%,#1a1917,var(--panel) 70%);padding:28px 18px;display:grid;grid-template-columns:minmax(0,1fr) 118px minmax(0,1fr);gap:10px;align-items:center}
+.pins{display:flex;flex-direction:column;gap:10px}
+.pin{display:flex;align-items:center;gap:8px;min-height:46px;width:100%;padding:8px 12px;border:1px solid var(--line2);border-radius:7px;background:var(--bg2);color:var(--mute);font:500 14px/1.25 inherit;font-family:inherit;text-align:left;cursor:pointer;position:relative;transition:color .2s,border-color .2s,background .2s}
+.pins.r .pin{flex-direction:row-reverse;text-align:right}
+.pin::after{content:"";position:absolute;top:50%;width:14px;height:2px;background:var(--line2)}
+.pins.l .pin::after{right:-12px}.pins.r .pin::after{left:-12px}
+.pin:hover{color:var(--ink);border-color:#4a463d}
+.pin[aria-selected=true]{color:var(--ink);border-color:var(--cy);background:rgba(217,191,140,.08)}
+.pin[aria-selected=true]::after{background:var(--cy);box-shadow:0 0 8px var(--cy)}
+.pin .n{font:500 12px var(--mono);color:var(--dim)}
+.chip{aspect-ratio:1;border-radius:10px;background:#0f0f11;border:1px solid #3a3833;display:grid;place-items:center;text-align:center;box-shadow:inset 0 0 0 6px #121213,0 10px 30px rgba(0,0,0,.4);position:relative}
+.chip::before{content:"";position:absolute;top:10px;left:10px;width:9px;height:9px;border-radius:50%;background:#222225}
+.chip b{font:600 14px var(--mono);color:var(--ink);display:block}
+.chip small{font:12px var(--mono);color:var(--dim)}
+.detail{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column}
+.detail h3{font-size:24px;margin-bottom:8px}
+.detail .ev{color:var(--mute);margin-bottom:22px}
+.items{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.item{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border-radius:7px;background:var(--bg2);border:1px solid var(--line);font-size:15px}
+.item .d{width:8px;height:8px;border-radius:50%;flex:none}
+.d.p{background:var(--cy);box-shadow:0 0 6px rgba(217,191,140,.7)}.d.j{background:transparent;border:1.5px solid var(--tl)}.d.f{background:transparent;border:1.5px solid var(--dim)}
+.item em{font-style:normal;font-size:12px;color:var(--warn);border:1px solid rgba(201,135,107,.4);border-radius:4px;padding:1px 6px}
+.legend{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:16px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+@media(max-width:960px){.skills-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.pinout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:16px 12px}.chip{grid-column:1/-1;grid-row:1;aspect-ratio:auto;padding:14px;margin-bottom:4px}.pin::after{display:none}.pins.r .pin{flex-direction:row;text-align:left}}
+</style>
+<section class="band" id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Technical expertise, mapped like a pinout.</h2>
+      <p class="lede">Select a pin to see what I use in each area. Solid markers are part of my day-to-day firmware work at ElectroSal, ringed green markers come from my ElectroSal projects, and grey rings are wider skills. Two items are honestly labelled as working exposure or theory.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="pinout" role="tablist" aria-label="Skill categories">
+        <div class="pins l" id="pinsL"></div>
+        <div class="chip" aria-hidden="true"><div><b>NK-01</b><small>Cortex-M<br>firmware</small></div></div>
+        <div class="pins r" id="pinsR"></div>
+      </div>
+      <div class="detail" role="tabpanel" id="skillPanel" aria-live="polite">
+        <h3 id="skTitle"></h3>
+        <p class="ev" id="skEv"></p>
+        <div class="items" id="skItems"></div>
+        <div class="legend"><span><i class="d p item-d" style="display:inline-block;width:8px;height:8px;border-radius:50%"></i>Day-to-day work</span><span><i class="d j" style="display:inline-block;width:8px;height:8px;border-radius:50%"></i>ElectroSal projects</span><span><i class="d f" style="display:inline-block;width:8px;height:8px;border-radius:50%"></i>Skill set</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.exp{background:var(--bg2);border-block:1px solid var(--line)}
+.tl{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 40px;position:relative}
+.tl-when{padding-top:6px;color:var(--mute);font-size:15px}
+.tl-when b{display:block;color:var(--ink);font-size:17px;font-weight:600}
+.tl-body{border-left:2px solid var(--line2);padding:0 0 48px 32px;position:relative}
+.tl-body::before{content:"";position:absolute;left:-8px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--bg2);border:2px solid var(--cy);box-shadow:0 0 10px rgba(217,191,140,.5)}
+.tl-body.edu::before{border-color:var(--dim);box-shadow:none}
+.tl-body h3{font-size:24px}
+.org{color:var(--cy);font-weight:500;margin:6px 0 20px}
+.duties{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:32px}
+.duty{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.duty b{display:block;font-size:16px;margin-bottom:6px}
+.duty p{margin:0;color:var(--mute);font-size:15px}
+.duty strong{color:var(--ink);font-weight:600}
+.impact{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.impact h4{margin:0 0 14px;font-size:16px;font-weight:600}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3.4em;gap:12px;align-items:center;font-size:15px}
+.bar .t{height:10px;border-radius:5px;background:#1c1c1e;overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--cyd),var(--cy))}
+.bar .v{text-align:right;font:500 15px var(--mono);color:var(--cy);white-space:nowrap}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.figs div{background:var(--panel);padding:14px 16px}
+.figs b{display:block;font:600 24px/1.2 var(--mono);color:var(--ink);white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.tl{grid-template-columns:minmax(0,1fr)}.tl-when{padding:0 0 10px 34px}.impact{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.duties{grid-template-columns:minmax(0,1fr)}.tl-body{padding-left:22px}.tl-when{padding-left:24px}.bar{grid-template-columns:minmax(0,1fr) 3.4em}.bar .t{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="band exp pearl" id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Two years of production firmware, measured.</h2>
+      <p class="lede">My professional experience is at ElectroSal Hi-Tech, building and validating firmware for STM32 and ESP32 hardware used with industrial sensors and devices. Every figure below comes from my resume.</p>
+    </div>
+    <div class="tl">
+      <div class="tl-when"><b>Jan 2025 – Present</b>Belagavi, India</div>
+      <div class="tl-body">
+        <h3>Embedded Software Engineer</h3>
+        <div class="org">ElectroSal Hi-Tech Pvt. Ltd.</div>
+        <div class="duties">
+          <div class="duty spot"><b>STM32 &amp; ESP32 firmware on FreeRTOS</b><p>Developed and optimized Embedded C/C++ firmware managing <strong>6+ prioritized tasks</strong>, cutting interrupt response latency by <strong>35%</strong> while keeping peak CPU utilization <strong>below 60%</strong>.</p></div>
+          <div class="duty spot"><b>Communication drivers</b><p>Designed CAN, Modbus RTU, RS485, RS232, I2C, SPI and UART drivers connecting <strong>8+ sensors and industrial devices</strong> at <strong>99.8%</strong> communication reliability.</p></div>
+          <div class="duty spot"><b>Peripheral drivers</b><p>GPIO, ADC, timer and PWM drivers using interrupts and DMA-assisted sampling, improving measurement accuracy to <strong>±2%</strong> and reducing CPU overhead by <strong>25%</strong>.</p></div>
+          <div class="duty spot"><b>Debugging &amp; root-cause analysis</b><p>Resolved <strong>30+ hardware and firmware issues</strong> with JTAG/SWD, oscilloscopes and logic analyzers, reducing recurring failures by <strong>45%</strong>.</p></div>
+          <div class="duty spot"><b>Integration &amp; validation</b><p>Board bring-up and functional testing with hardware, QA and systems teams across <strong>3 board revisions</strong>: bring-up time <strong>−30%</strong>, integration rework <strong>−20%</strong>.</p></div>
+          <div class="duty spot"><b>Firmware quality &amp; mentoring</b><p>Git workflows, code reviews and Cppcheck reduced post-release defects by <strong>35%</strong>. Mentored <strong>2 junior engineers</strong>.</p></div>
+        </div>
+        <div class="kp"><span>Key projects:</span><a href="#p-control">Industrial Embedded Control System →</a><a href="#p-power">Smart Power Distribution Monitoring Unit →</a><a href="#p-rpas">CAN-Based Reverse Parking Assistance →</a></div>
+        <div class="impact">
+          <div><h4>Reductions achieved</h4><div class="bars" id="bars"></div></div>
+          <div><h4>Operating figures</h4><div class="figs">
+            <div><b>99.8%</b><span>Communication reliability</span></div>
+            <div><b>±2%</b><span>Measurement accuracy</span></div>
+            <div><b>&lt;60%</b><span>Peak CPU utilization</span></div>
+            <div><b>6+</b><span>Prioritized RTOS tasks</span></div>
+            <div><b>8+</b><span>Sensors and devices</span></div>
+            <div><b>30+</b><span>Issues root-caused</span></div>
+          </div></div>
+        </div>
+      </div>
+      <div class="tl-when"><b>2021 – 2025</b>Belagavi, India</div>
+      <div class="tl-body edu" style="padding-bottom:0">
+        <h3>BE, Electronics and Communication Engineering</h3>
+        <div class="org" style="color:var(--mute);margin-bottom:0">Hirasugar Institute of Technology</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.proj{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding-block:48px;border-top:1px solid var(--line)}
+.proj:first-of-type{border-top:0;padding-top:0}
+.proj .vis{position:sticky;top:88px;align-self:start}
+.diagram{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#111113,#0c0c0d);padding:14px;overflow-x:auto}
+.diagram svg{width:100%;height:auto;display:block;min-width:440px}
+.diagram svg text{font-size:12px;fill:#e4e1da}
+.cap{font-size:13px;color:var(--dim);margin-top:10px}
+.result{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:10px;margin-top:16px}
+.result div{border:1px solid rgba(217,191,140,.3);background:rgba(217,191,140,.05);border-radius:10px;padding:14px}
+.result b{display:block;font:600 clamp(20px,2vw,24px)/1.15 var(--mono);color:var(--cy);white-space:nowrap}
+.result span{font-size:14px;color:var(--mute)}
+.proj h3{font-size:clamp(24px,2.4vw,30px);margin-bottom:12px}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.pro{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#f1e4c8;border:1px solid rgba(200,194,180,.4);background:rgba(200,194,180,.08);padding:6px 12px;border-radius:999px;margin-bottom:12px}
+.pro::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--tl)}
+.kp{display:flex;flex-wrap:wrap;gap:10px;margin:-8px 0 32px}
+.kp a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--line2);border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;background:var(--panel)}
+.kp a:hover{border-color:var(--cy);color:var(--cy)}
+.kp span{color:var(--dim);font-size:14px;align-self:center}
+.cs h4{font-size:15px;font-weight:600;color:var(--cy);margin:22px 0 6px}
+.cs p,.cs li{color:#d8d4cc;font-size:16px}
+.cs ul{margin:0;padding-left:20px}.cs li{margin-bottom:6px}
+.cs .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:8px}
+.cs .two div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.cs .two b{display:block;font-size:14px;color:var(--mute);font-weight:500;margin-bottom:4px}
+.cs .two p{margin:0;font-size:15px}
+.note{font-size:14px;color:var(--dim);border-left:2px solid var(--line2);padding-left:14px;margin-top:8px}
+@media(max-width:960px){.proj{grid-template-columns:minmax(0,1fr)}.proj .vis{position:static}}
+@media(max-width:520px){.cs .two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band pearl pearl2" id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Featured engineering projects.</h2>
+      <p class="lede">Three systems I developed as part of my professional work at ElectroSal Hi-Tech, written up as engineering case studies. Each is shown as an original block diagram of its architecture; the measured outcomes are the ones on my resume.</p>
+    </div>
+
+    <article class="proj" id="p-control">
+      <div class="vis">
+        <div class="diagram spot">
+          <svg viewBox="0 0 560 330" role="img" aria-label="Block diagram: STM32 running FreeRTOS with four prioritized control loops, UART and SPI interfaces">
+            <defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#d9bf8c"/></marker></defs>
+            <rect x="150" y="30" width="260" height="230" rx="10" fill="#1c1a16" stroke="#d9bf8c" stroke-width="1.4"/>
+            <text x="166" y="54" style="font-size:13px;font-weight:500;fill:#f4f1ea">STM32 · ARM Cortex-M</text>
+            <rect x="166" y="66" width="228" height="140" rx="6" fill="#121214" stroke="#2f2e2b"/>
+            <text x="178" y="86" style="fill:#c8c2b4">FreeRTOS scheduler</text>
+            <g id="loops"></g>
+            <rect x="166" y="216" width="108" height="32" rx="5" fill="#1a1a1c" stroke="#2f2e2b"/><text x="220" y="236" text-anchor="middle">UART driver</text>
+            <rect x="286" y="216" width="108" height="32" rx="5" fill="#1a1a1c" stroke="#2f2e2b"/><text x="340" y="236" text-anchor="middle">SPI driver</text>
+            <rect x="12" y="100" width="110" height="48" rx="6" fill="#141416" stroke="#2f2e2b"/><text x="67" y="120" text-anchor="middle">Host / HMI</text><text x="67" y="137" text-anchor="middle" style="fill:#827d73;font-size:11px">serial link</text>
+            <path d="M122 124 H150" stroke="#d9bf8c" stroke-width="1.4" marker-end="url(#ar)"/><path d="M220 248 V290 H67 V148" fill="none" stroke="#d9bf8c" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <text x="74" y="282" style="fill:#827d73;font-size:11px">UART</text>
+            <rect x="438" y="80" width="110" height="48" rx="6" fill="#141416" stroke="#2f2e2b"/><text x="493" y="100" text-anchor="middle">Sensors /</text><text x="493" y="116" text-anchor="middle">peripherals</text>
+            <rect x="438" y="168" width="110" height="48" rx="6" fill="#141416" stroke="#2f2e2b"/><text x="493" y="188" text-anchor="middle">Actuators /</text><text x="493" y="204" text-anchor="middle">outputs</text>
+            <path d="M340 248 V300 H493 V216" fill="none" stroke="#d9bf8c" stroke-width="1.2" stroke-dasharray="4 3"/><path d="M410 104 H438" stroke="#d9bf8c" stroke-width="1.4"/><path d="M410 192 H438" stroke="#d9bf8c" stroke-width="1.4" marker-end="url(#ar)"/>
+            <text x="400" y="296" style="fill:#827d73;font-size:11px">SPI</text>
+            <text x="150" y="318" style="fill:#827d73;font-size:11px">Custom hardware designed in KiCad</text>
+          </svg>
+        </div>
+        <p class="cap">Illustrative architecture. Peripheral blocks are generalized; loop names are labels, not product specifics.</p>
+        <div class="result"><div><b>−18%</b><span>End-to-end response time</span></div><div><b>500 → 410 ms</b><span>System response, before → after</span></div><div><b>4</b><span>Prioritized control loops</span></div></div>
+      </div>
+      <div class="cs">
+        <div class="pro">Professional project · ElectroSal Hi-Tech Pvt. Ltd.</div>
+        <h3>Industrial Embedded Control System</h3>
+        <div class="stack"><span class="tag">STM32</span><span class="tag">ARM Cortex-M</span><span class="tag">Embedded C</span><span class="tag">FreeRTOS</span><span class="tag">UART</span><span class="tag">SPI</span><span class="tag">KiCad</span></div>
+        <h4>Problem</h4>
+        <p>An industrial controller has to run several control loops at once, and the whole system has to react quickly to what its sensors see. Measured end to end (sensor acquisition, processing, communication, scheduling, validation and the output response), the system took 500 ms to respond, and that had to come down without destabilizing the other loops.</p>
+        <h4>Engineering approach</h4>
+        <p>Structure the firmware as FreeRTOS tasks, one per control loop, with explicit priorities, so the scheduler (not a super-loop) decides what runs when. Peripheral I/O is isolated behind UART and SPI drivers so control logic does not block on communication, and task scheduling and communication handling are tuned together because both sit on the response path.</p>
+        <h4>System architecture</h4>
+        <ul><li>STM32 (ARM Cortex-M) running FreeRTOS with 4 prioritized control-loop tasks.</li><li>UART for serial communication; SPI for on-board peripherals.</li><li>Hardware designed in KiCad and integrated with the firmware on the bench.</li></ul>
+        <h4>My contribution</h4>
+        <p>Developed the STM32 control firmware in Embedded C, optimized RTOS task scheduling, integrated the hardware peripherals and ran functional testing.</p>
+        <div class="two">
+          <div><b>Challenge</b><p>Four loops sharing one CPU, with a 500 ms end-to-end system response time.</p></div>
+          <div><b>Solution</b><p>Optimized FreeRTOS task scheduling and communication handling: response time down 18%.</p></div>
+        </div>
+        <h4>Results</h4>
+        <p>Optimized firmware task scheduling and communication handling, reducing end-to-end system response time by 18%, from 500 ms to 410 ms. Improved responsiveness and reliability were confirmed through functional testing.</p>
+      </div>
+    </article>
+
+    <article class="proj" id="p-power">
+      <div class="vis">
+        <div class="diagram spot">
+          <svg viewBox="0 0 560 330" role="img" aria-label="Block diagram: voltage and current sensing on five distribution branches sampled at 300 ksps by a PIC or AVR microcontroller reporting over CAN">
+            <text x="14" y="26" style="fill:#827d73;font-size:11px">Distribution branches</text>
+            <g id="branches"></g>
+            <rect x="170" y="60" width="96" height="200" rx="8" fill="#141416" stroke="#2f2e2b"/><text x="218" y="118" text-anchor="middle">V / I</text><text x="218" y="134" text-anchor="middle">sensing &amp;</text><text x="218" y="150" text-anchor="middle">conditioning</text><path d="M218 160 V176" stroke="#2f2e2b"/><text x="218" y="194" text-anchor="middle">Acquisition</text><text x="218" y="210" text-anchor="middle" style="fill:#c8c2b4;font-size:11px">300 ksps</text>
+            <path d="M266 160 H300" stroke="#d9bf8c" stroke-width="1.4" marker-end="url(#ar)"/>
+            <rect x="300" y="60" width="130" height="200" rx="10" fill="#1c1a16" stroke="#d9bf8c" stroke-width="1.4"/>
+            <text x="365" y="86" text-anchor="middle" style="font-size:13px;font-weight:500;fill:#f4f1ea">PIC / AVR</text>
+            <rect x="314" y="100" width="102" height="34" rx="5" fill="#1a1a1c" stroke="#2f2e2b"/><text x="365" y="115" text-anchor="middle">Sample</text><text x="365" y="128" text-anchor="middle">processing</text>
+            <rect x="314" y="144" width="102" height="34" rx="5" fill="#1a1a1c" stroke="#2f2e2b"/><text x="365" y="159" text-anchor="middle">Load / fault</text><text x="365" y="172" text-anchor="middle">detection</text>
+            <rect x="314" y="188" width="102" height="34" rx="5" fill="#1a1a1c" stroke="#2f2e2b"/><text x="365" y="209" text-anchor="middle">CAN interface</text>
+            <path d="M430 205 H436 M462 205 H470" stroke="#d9bf8c" stroke-width="1.4"/><rect x="436" y="196" width="26" height="18" rx="3" fill="#1a1a1c" stroke="#d9bf8c"/><text x="449" y="208.5" text-anchor="middle" style="font-size:8px">TRX</text>
+            <path d="M470 60 V290" stroke="#d9bf8c" stroke-width="2.2"/><path d="M478 60 V290" stroke="#c8c2b4" stroke-width="2.2"/>
+            <text x="474" y="50" text-anchor="middle" style="fill:#d9bf8c;font-size:11px">CAN bus</text>
+            <path d="M478 110 H500" stroke="#c8c2b4" stroke-width="1.4"/>
+            <rect x="490" y="86" width="64" height="48" rx="6" fill="#141416" stroke="#2f2e2b"/><text x="522" y="106" text-anchor="middle" style="font-size:11px">Fault</text><text x="522" y="121" text-anchor="middle" style="font-size:11px">reports</text>
+            <text x="170" y="300" style="fill:#827d73;font-size:11px">Hardware designed in OrCAD/Cadence</text>
+          </svg>
+        </div>
+        <p class="cap">Illustrative architecture. TRX is the CAN transceiver; the acquisition chain and CAN interface are drawn generically, without stating which parts are on-chip.</p>
+        <div class="result"><div><b>300 ksps</b><span>Sensor sampling rate</span></div><div><b>5</b><span>Distribution branches</span></div><div><b>12%</b><span>Accuracy improvement</span></div></div>
+      </div>
+      <div class="cs">
+        <div class="pro">Professional project · ElectroSal Hi-Tech Pvt. Ltd.</div>
+        <h3>Smart Power Distribution Monitoring Unit</h3>
+        <div class="stack"><span class="tag">PIC/AVR</span><span class="tag">Embedded C</span><span class="tag">CAN</span><span class="tag">OrCAD/Cadence</span><span class="tag">Cppcheck</span></div>
+        <h4>Problem</h4>
+        <p>In a power distribution setup, an overloaded or abnormal branch needs to be noticed early, before it becomes a failure. That needs fast, accurate voltage and current measurement on every branch and a dependable way to report problems.</p>
+        <h4>Engineering approach</h4>
+        <p>Sample voltage and current at high rate on a PIC/AVR microcontroller, evaluate load conditions in firmware, and push abnormal-load events onto a CAN bus, which is built for noisy electrical environments.</p>
+        <h4>System architecture</h4>
+        <ul><li>Voltage and current sensing across 5 distribution branches.</li><li>High-speed voltage and current acquisition at 300 ksps, processed in PIC/AVR firmware.</li><li>CAN-based fault reporting across the five monitoring branches, enabling centralized fault communication.</li><li>Hardware designed in OrCAD/Cadence; firmware checked with Cppcheck.</li></ul>
+        <h4>My contribution</h4>
+        <p>Developed the Embedded C firmware for monitoring, integrated CAN communication, and worked on hardware and firmware optimization of the measurement chain.</p>
+        <div class="two">
+          <div><b>Challenge</b><p>Measurement accuracy high enough for early fault detection at 300 ksps.</p></div>
+          <div><b>Solution</b><p>Combined hardware and firmware optimization: measurement accuracy improved by 12%.</p></div>
+        </div>
+        <h4>Results</h4>
+        <p>12% better sensor measurement accuracy, and CAN-based fault reporting across all five monitoring branches, giving centralized fault communication and earlier detection of abnormal load conditions.</p>
+      </div>
+    </article>
+
+    <article class="proj" id="p-rpas">
+      <div class="vis">
+        <div class="diagram spot">
+          <svg viewBox="0 0 560 330" role="img" aria-label="Block diagram: five ultrasonic sensors feeding an ARM microcontroller that sends data over CAN to driver alerts">
+            <path d="M40 40 h120 q20 0 20 20 v150 q0 20 -20 20 h-120 q-20 0 -20 -20 v-150 q0 -20 20 -20z" fill="#121214" stroke="#2f2e2b"/>
+            <text x="100" y="140" text-anchor="middle" style="fill:#827d73">Vehicle rear</text>
+            <g id="usonic"></g>
+            <rect x="240" y="80" width="130" height="150" rx="10" fill="#1c1a16" stroke="#d9bf8c" stroke-width="1.4"/>
+            <text x="305" y="106" text-anchor="middle" style="font-size:13px;font-weight:500;fill:#f4f1ea">ARM MCU</text>
+            <rect x="254" y="118" width="102" height="30" rx="5" fill="#1a1a1c" stroke="#2f2e2b"/><text x="305" y="138" text-anchor="middle">Echo timing</text>
+            <rect x="254" y="154" width="102" height="30" rx="5" fill="#1a1a1c" stroke="#2f2e2b"/><text x="305" y="174" text-anchor="middle">Distance calc</text>
+            <rect x="254" y="190" width="102" height="30" rx="5" fill="#1a1a1c" stroke="#2f2e2b"/><text x="305" y="210" text-anchor="middle">CAN frames</text>
+            <path d="M370 205 H410" stroke="#d9bf8c" stroke-width="1.4" marker-end="url(#ar)"/><text x="390" y="197" text-anchor="middle" style="font-size:9px;fill:#c8c2b4">CAN</text>
+            <rect x="412" y="176" width="134" height="58" rx="8" fill="#141416" stroke="#2f2e2b"/><text x="479" y="200" text-anchor="middle">Driver alert</text><text x="479" y="216" text-anchor="middle" style="fill:#827d73;font-size:11px">display / buzzer</text>
+            <g transform="translate(412,64)"><rect width="134" height="90" rx="8" fill="#121214" stroke="#2f2e2b"/><text x="12" y="22" style="fill:#827d73;font-size:11px">Distance zones</text><rect x="12" y="34" width="110" height="12" rx="3" fill="#0f766e"/><rect x="12" y="52" width="80" height="12" rx="3" fill="#b45309"/><rect x="12" y="70" width="44" height="12" rx="3" fill="#b91c1c"/></g>
+            <text x="20" y="300" style="fill:#827d73;font-size:11px">Custom PCB designed in KiCad · CAN link to driver interface</text>
+          </svg>
+        </div>
+        <p class="cap">Illustrative architecture. Alert zones and output devices are drawn generically.</p>
+        <div class="result"><div><b>5</b><span>Ultrasonic sensors</span></div><div><b>CAN</b><span>Sensor data and alerts</span></div><div><b>PCB</b><span>Designed, integrated, tested</span></div></div>
+      </div>
+      <div class="cs">
+        <div class="pro">Professional project · ElectroSal Hi-Tech Pvt. Ltd.</div>
+        <h3>CAN-Based Intelligent Reverse Parking Assistance System</h3>
+        <div class="stack"><span class="tag">Embedded C</span><span class="tag">ARM MCU</span><span class="tag">CAN</span><span class="tag">Ultrasonic sensors</span><span class="tag">KiCad</span><span class="tag">PCB design</span></div>
+        <h4>Problem</h4>
+        <p>When reversing, a driver needs to know about obstacles behind the vehicle in real time, with distance, not just presence. In a modern car that information should travel on the vehicle network rather than as a standalone gadget.</p>
+        <h4>Engineering approach</h4>
+        <p>Use an array of ultrasonic sensors for obstacle detection and distance measurement, process the readings on an ARM microcontroller in Embedded C, and carry sensor data and driver alerts over CAN, the standard in-vehicle bus.</p>
+        <h4>System architecture</h4>
+        <ul><li>5 ultrasonic sensors for real-time obstacle detection and distance measurement.</li><li>ARM microcontroller firmware for sensor data processing.</li><li>CAN communication for sensor data and driver alerts.</li><li>Custom PCB designed in KiCad.</li></ul>
+        <h4>My contribution</h4>
+        <p>Implemented the Embedded C firmware and CAN communication, designed and integrated the PCB hardware, and carried out functional testing and hardware debugging.</p>
+        <div class="two">
+          <div><b>Challenge</b><p>Five sensors processed in real time with alerts delivered reliably.</p></div>
+          <div><b>Solution</b><p>MCU-side processing with CAN as the transport for data and alerts.</p></div>
+        </div>
+        <h4>Results</h4>
+        <p>A working RPAS with real-time obstacle detection and distance alerts, validated through functional testing and debugging on the custom PCB.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+.lab{background:var(--bg2);border-block:1px solid var(--line);background-image:linear-gradient(rgba(217,191,140,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(217,191,140,.035) 1px,transparent 1px);background-size:28px 28px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.card:hover{border-color:#45413a;transform:translateY(-2px)}
+.card svg{display:block;width:100%;height:auto;background:#0c0c0d;border-bottom:1px solid var(--line)}
+.card svg text{font-size:11px;fill:#b5b0a6}
+.card div{padding:16px 18px 18px}
+.card h3{font-size:17px;margin-bottom:6px}
+.card p{margin:0;font-size:15px;color:var(--mute)}
+.wave{stroke-dasharray:6 0;animation:sweep 3.5s linear infinite}
+@keyframes sweep{from{stroke-dashoffset:0}to{stroke-dashoffset:-120}}
+.run{animation:runx 6s linear infinite}
+@keyframes runx{from{transform:translateX(0)}to{transform:translateX(260px)}}
+@media(max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band lab" id="lab">
+  <div class="bigword" id="bigword" aria-hidden="true">FIRMWARE · RTOS · DRIVERS · DEBUG ·</div>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>The engineering bench.</h2>
+      <p class="lede">The concepts I work with daily, drawn as the diagrams I'd sketch on a whiteboard. These are original technical illustrations, not product photographs.</p>
+    </div>
+    <div class="cards">
+      <article class="card spot">
+        <svg viewBox="0 0 300 170" aria-label="Microcontroller block diagram"><rect x="12" y="14" width="96" height="62" rx="6" fill="#1c1a16" stroke="#d9bf8c"/><text x="60" y="40" text-anchor="middle" style="fill:#f4f1ea">Cortex-M</text><text x="60" y="58" text-anchor="middle">core + NVIC</text><rect x="12" y="92" width="44" height="30" rx="4" fill="#1a1a1c" stroke="#2f2e2b"/><text x="34" y="111" text-anchor="middle">Flash</text><rect x="64" y="92" width="44" height="30" rx="4" fill="#1a1a1c" stroke="#2f2e2b"/><text x="86" y="111" text-anchor="middle">SRAM</text><rect x="12" y="130" width="96" height="26" rx="4" fill="#1a1a1c" stroke="#c8c2b4"/><text x="60" y="147" text-anchor="middle" style="fill:#c8c2b4">DMA</text><path d="M124 14 V156" stroke="#d9bf8c" stroke-width="3"/><text x="132" y="26" style="fill:#d9bf8c">bus matrix</text><g id="periph"></g></svg>
+        <div><h3>Microcontroller architecture</h3><p>Core, memory, DMA and the peripheral set I write drivers for.</p></div>
+      </article>
+      <article class="card spot">
+        <svg viewBox="0 0 300 170" aria-label="Oscilloscope capture"><rect x="10" y="10" width="280" height="150" rx="6" fill="#080809" stroke="#26251f"/><g id="grat" stroke="#1e1d1a"></g><path class="wave" d="M10 60 H40 V30 H80 V60 H120 V30 H160 V60 H200 V30 H240 V60 H290" fill="none" stroke="#d9bf8c" stroke-width="2"/><path id="sine" fill="none" stroke="#c9876b" stroke-width="1.6"/><path d="M80 18 V152 M160 18 V152" stroke="#c8c2b4" stroke-dasharray="3 3"/><text x="96" y="152" style="fill:#c8c2b4">Δt cursor</text></svg>
+        <div><h3>Oscilloscope analysis</h3><p>Checking timing, edges and analog levels before trusting the firmware.</p></div>
+      </article>
+      <article class="card spot">
+        <svg viewBox="0 0 300 170" aria-label="UART, SPI and I2C timing"><text x="10" y="22" style="fill:#d9bf8c">UART</text><path d="M48 30 H62 V46 H78 V30 H94 V46 H126 V30 H142 V46 H158 V30 H190 V46 H206 V30 H290" fill="none" stroke="#f4f1ea" stroke-width="1.4"/><text x="58" y="58" style="font-size:9px">start</text><text x="250" y="58" style="font-size:9px">stop</text><text x="10" y="80" style="fill:#d9bf8c">SPI</text><path d="M48 88 H70 V102 H290" fill="none" stroke="#c8c2b4" stroke-width="1.2"/><text x="250" y="84" style="font-size:9px">CS</text><text x="250" y="124" style="font-size:9px">SCLK</text><path id="sclk" fill="none" stroke="#f4f1ea" stroke-width="1.2"/><text x="10" y="140" style="fill:#d9bf8c">I2C</text><path d="M48 132 H80 L88 148 H290" fill="none" stroke="#f4f1ea" stroke-width="1.2"/><path d="M48 156 H100 L108 164 H130 L138 156 H160 L168 164 H190 L198 156 H290" fill="none" stroke="#c8c2b4" stroke-width="1.2"/><text x="250" y="128" style="font-size:9px">SDA</text><text x="250" y="169" style="font-size:9px">SCL</text></svg>
+        <div><h3>UART, SPI &amp; I2C</h3><p>Frame and clock timing as seen on a logic analyzer during bring-up.</p></div>
+      </article>
+      <article class="card spot">
+        <svg viewBox="0 0 300 170" aria-label="CAN bus topology"><path d="M24 62 H276" stroke="#d9bf8c" stroke-width="2.4"/><path d="M24 72 H276" stroke="#c8c2b4" stroke-width="2.4"/><rect x="8" y="54" width="14" height="26" rx="2" fill="#1a1a1c" stroke="#c9876b"/><rect x="278" y="54" width="14" height="26" rx="2" fill="#1a1a1c" stroke="#c9876b"/><text x="4" y="96" style="font-size:9px;fill:#c9876b">120Ω</text><text x="268" y="96" style="font-size:9px;fill:#c9876b">120Ω</text><g id="cannodes"></g><g id="canframe"></g></svg>
+        <div><h3>CAN bus architecture</h3><p>Differential pair, terminated ends, nodes sharing one arbitrated bus.</p></div>
+      </article>
+      <article class="card spot">
+        <svg viewBox="0 0 300 170" aria-label="FreeRTOS scheduling timeline"><g id="gantt"></g></svg>
+        <div><h3>FreeRTOS task scheduling</h3><p>Preemptive priorities: an ISR wakes the high task, lower tasks resume after.</p></div>
+      </article>
+      <article class="card spot">
+        <svg viewBox="0 0 300 170" aria-label="PCB layout and routing"><rect x="10" y="10" width="280" height="150" rx="10" fill="#0b2a22" stroke="#16624b"/><rect x="118" y="52" width="62" height="62" rx="3" fill="#0d0d0d" stroke="#3b3b3b"/><g id="pcb"></g><circle cx="22" cy="22" r="5" fill="none" stroke="#d6b35a" stroke-width="2"/><circle cx="278" cy="148" r="5" fill="none" stroke="#d6b35a" stroke-width="2"/></svg>
+        <div><h3>PCB design &amp; routing</h3><p>Footprints, 45° routing and vias, laid out in KiCad and OrCAD.</p></div>
+      </article>
+      <article class="card spot">
+        <svg viewBox="0 0 300 170" aria-label="Debug chain from IDE to target over SWD"><rect x="10" y="40" width="72" height="56" rx="6" fill="#141416" stroke="#2f2e2b"/><text x="46" y="64" text-anchor="middle" style="fill:#f4f1ea">IDE</text><text x="46" y="80" text-anchor="middle" style="font-size:9px">CubeIDE / Keil</text><rect x="114" y="46" width="66" height="44" rx="6" fill="#1a1a1c" stroke="#c8c2b4"/><text x="147" y="72" text-anchor="middle">Probe</text><rect x="212" y="30" width="78" height="76" rx="6" fill="#1c1a16" stroke="#d9bf8c"/><text x="251" y="64" text-anchor="middle" style="fill:#f4f1ea">Target</text><text x="251" y="80" text-anchor="middle">MCU</text><path d="M82 68 H114" stroke="#827d73" stroke-width="2"/><text x="86" y="60" style="font-size:9px">USB</text><path d="M180 60 H212 M180 76 H212" stroke="#d9bf8c" stroke-width="1.6"/><text x="184" y="54" style="font-size:9px;fill:#d9bf8c">SWD</text><path d="M30 140 H60 V126 H80 V140 H100 V126 H140 V140 H290" fill="none" stroke="#c8c2b4" stroke-width="1.4"/><text x="10" y="124" style="font-size:9px">logic analyzer on bus</text><circle class="run" cx="20" cy="133" r="3" fill="#c9876b"/></svg>
+        <div><h3>Firmware debugging</h3><p>Breakpoints over JTAG/SWD, with the analyzer confirming what the bus really did.</p></div>
+      </article>
+      <article class="card spot">
+        <svg viewBox="0 0 300 170" aria-label="Modbus RTU over RS485 industrial network"><rect x="10" y="20" width="80" height="50" rx="6" fill="#1c1a16" stroke="#d9bf8c"/><text x="50" y="42" text-anchor="middle" style="fill:#f4f1ea">Controller</text><text x="50" y="58" text-anchor="middle" style="font-size:9px">Modbus master</text><path d="M50 70 V96 H290" stroke="#d9bf8c" stroke-width="2"/><path d="M58 70 V104 H290" stroke="#c8c2b4" stroke-width="2"/><text x="246" y="90" style="font-size:9px">RS485 A/B</text><g id="mbslaves"></g><g id="mbframe"></g></svg>
+        <div><h3>Industrial controllers</h3><p>Modbus RTU over RS485: one master polling addressed field devices.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.career-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.career h2{margin-bottom:22px}
+.career .lede{font-size:18px;color:#e2ded6;margin-bottom:28px}
+.interests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.interests span{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:15px}
+.interests span::before{content:"";width:10px;height:10px;border:2px solid var(--cy);border-radius:2px;flex:none}
+.loc{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:24px}
+.loc h3{font-size:18px;margin-bottom:16px}
+.cities{display:grid;gap:10px;margin-bottom:20px}
+.city{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:8px;background:var(--bg2);border:1px solid var(--line)}
+.city b{font-weight:600}
+.city small{color:var(--mute);font-size:14px}
+.loc p{color:var(--mute);font-size:15px;margin:0}
+@media(max-width:900px){.career-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.interests{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band career pearl" id="career">
+  <div class="wrap career-grid">
+    <div>
+      <h2>Looking for the Next Engineering Challenge.</h2>
+      <p class="lede">I'm eager to join an innovative engineering team where I can contribute my experience in embedded firmware development, microcontroller-based systems and real-time applications while continuing to grow in advanced embedded technologies.</p>
+      <div class="interests">
+        <span>Embedded Software Engineering</span><span>Firmware Development</span><span>Automotive Embedded Systems</span><span>Industrial Automation</span><span>IoT and Connected Devices</span><span>Embedded Product R&amp;D</span><span>Hardware-Software Integration</span><span>Real-time &amp; RTOS-based systems</span>
+      </div>
+    </div>
+    <aside class="loc">
+      <h3>Preferred locations</h3>
+      <div class="cities">
+        <div class="city"><b>Pune</b><small>Preferred base</small></div>
+        <div class="city"><b>Bengaluru</b><small>Preferred</small></div>
+        <div class="city"><b>Hyderabad</b><small>Preferred</small></div>
+        <div class="city"><b>Other engineering hubs</b><small>Open to discuss</small></div>
+      </div>
+      <p>Full-time roles in embedded software, firmware or product R&amp;D.</p>
+    </aside>
+  </div>
+</section>
+
+<style>
+.contact{background:linear-gradient(180deg,var(--bg2),#08101a);border-top:1px solid var(--line)}
+.contact-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px)}
+.contact h2{margin-bottom:16px}
+.channels{display:grid;gap:10px;margin-top:28px}
+.ch{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);text-decoration:none;min-height:60px}
+a.ch:hover{border-color:var(--cy)}
+.ch svg{width:22px;height:22px;flex:none;color:var(--cy)}
+.ch small{display:block;color:var(--dim);font-size:13px}
+.ch span{overflow-wrap:anywhere}
+.ch .cp{margin-left:auto;min-height:36px;padding:0 12px;font-size:13px}
+form{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.f{display:grid;gap:6px}.f.w{grid-column:1/-1}
+label{font-size:14px;color:var(--mute)}
+input,textarea,select{width:100%;font:16px/1.4 inherit;font-family:inherit;color:var(--ink);background:var(--bg2);border:1px solid var(--line2);border-radius:8px;padding:12px 14px}
+textarea{min-height:140px;resize:vertical}
+input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#f87171}
+.err{font-size:13px;color:#fca5a5;min-height:0}
+.form-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+#formMsg{font-size:15px;color:var(--mute)}
+#formMsg.ok{color:#c8c2b4}#formMsg.bad{color:#fca5a5}
+.hp{position:absolute;left:-9999px}
+@media(max-width:900px){.contact-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>Have an interesting embedded engineering challenge or opportunity? Let's connect.</h2>
+      <p class="lede">I usually reply within a day or two. Email or LinkedIn works best.</p>
+      <div class="channels" id="channels">
+        <div class="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:nihalahmadkumanali@gmail.com" style="color:var(--ink);text-decoration:none"><small>Email</small><span>nihalahmadkumanali@gmail.com</span></a><button class="btn cp" type="button" id="copyMail">Copy</button></div>
+        <a class="ch" href="https://www.linkedin.com/in/nihal-kumanali" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg><div><small>LinkedIn</small><span>linkedin.com/in/nihal-kumanali</span></div></a>
+        <div class="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><small>Preferred location</small><span>Pune, Maharashtra, India</span></div></div>
+      </div>
+    </div>
+    <form id="cform" novalidate aria-label="Contact form">
+      <div class="f"><label for="cName">Name</label><input id="cName" name="name" autocomplete="name" required><span class="err" id="eName"></span></div>
+      <div class="f"><label for="cEmail">Email</label><input id="cEmail" name="email" type="email" autocomplete="email" required><span class="err" id="eEmail"></span></div>
+      <div class="f"><label for="cOrg">Company (optional)</label><input id="cOrg" name="company" autocomplete="organization"></div>
+      <div class="f"><label for="cType">Topic</label><select id="cType" name="topic"><option>Job opportunity</option><option>Engineering project</option><option>Collaboration</option><option>Other</option></select></div>
+      <div class="f w"><label for="cMsg">Message</label><textarea id="cMsg" name="message" required></textarea><span class="err" id="eMsg"></span></div>
+      <input class="hp" type="text" name="_gotcha" id="cHp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="form-foot"><button class="btn pri" type="submit" id="cSend">Send message</button><span id="formMsg" role="status"></span></div>
+    </form>
+  </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--dim);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--cy)}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#1c1a16;border:1px solid var(--cy);color:var(--ink);padding:12px 18px;border-radius:8px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Nihal Kumanali · Embedded Software Engineer · Pune, Maharashtra, India</span>
+    <nav aria-label="Footer"><a href="#projects">Projects</a><a href="assets/Nihal_Kumanali_Resume.pdf" download data-resume>Resume</a><a href="https://www.linkedin.com/in/nihal-kumanali" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Nihalahmadk" target="_blank" rel="noopener">GitHub</a><a href="#top">Back to top</a></nav>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+/* ---- Site configuration: edit these when deploying ---- */
+const CONFIG = {
+  email: "nihalahmadkumanali@gmail.com",
+  github: "https://github.com/Nihalahmadk",
+  formEndpoint: ""     /* e.g. a Formspree or Web3Forms URL – without it the form opens a pre-filled email */
+};
+
+const $ = s => document.querySelector(s);
+const NS = "http://www.w3.org/2000/svg";
+const toastEl = $("#toast"); let tt;
+const toast = m => { toastEl.textContent = m; toastEl.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove("show"), 3200); };
+$("#yr").textContent = new Date().getFullYear();
+
+/* nav */
+const menuBtn = $("#menuBtn"), links = $("#navLinks");
+menuBtn.addEventListener("click", () => { const o = links.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", o); });
+links.addEventListener("click", e => { if (e.target.tagName === "A") { links.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); } });
+const navMap = {}; links.querySelectorAll("a").forEach(a => navMap[a.getAttribute("href").slice(1)] = a);
+navMap.career = navMap.contact;
+const secObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { links.querySelectorAll("a").forEach(a => a.classList.remove("on")); navMap[e.target.id]?.classList.add("on"); } }), { rootMargin: "-45% 0px -50% 0px" });
+["about","skills","experience","projects","lab","career","contact"].forEach(id => secObs.observe(document.getElementById(id)));
+
+/* seeded random */
+let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+
+/* hero scope trace */
+const cv = $("#scope"), cx = cv.getContext("2d");
+const bits = [1,0,1,1,0,0,1,0,1,0,0,1,1,1,0,1,0,1,1,0,0,0,1,0,1,1,0,1];
+let off = 0, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const drawScope = () => {
+  const r = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+  if (cv.width !== W * r) { cv.width = W * r; cv.height = H * r; }
+  cx.setTransform(r, 0, 0, r, 0, 0); cx.clearRect(0, 0, W, H);
+  cx.strokeStyle = "rgba(217,191,140,.08)"; cx.lineWidth = 1;
+  for (let gx = 0; gx < W; gx += W / 10) { cx.beginPath(); cx.moveTo(gx, 0); cx.lineTo(gx, H); cx.stroke(); }
+  cx.beginPath(); cx.moveTo(0, H / 2); cx.lineTo(W, H / 2); cx.stroke();
+  const bw = 22, hi = 30, lo = 52; cx.strokeStyle = "#d9bf8c"; cx.lineWidth = 1.8; cx.shadowColor = "#d9bf8c"; cx.shadowBlur = 6; cx.beginPath();
+  for (let x = -bw; x < W + bw; x += bw) { const i = Math.floor((x + off) / bw), b = bits[((i % bits.length) + bits.length) % bits.length], y = b ? hi : lo, xs = x - ((off % bw) + bw) % bw;
+    if (x === -bw) cx.moveTo(xs, y); else cx.lineTo(xs, y); cx.lineTo(xs + bw, y); }
+  cx.stroke();
+  cx.strokeStyle = "rgba(201,135,107,.85)"; cx.lineWidth = 1.4; cx.shadowColor = "#c9876b"; cx.shadowBlur = 4; cx.beginPath();
+  for (let x = 0; x <= W; x += 3) { const y = 70 + Math.sin((x + off * .6) / 26) * 6 + Math.sin((x + off) / 9) * 1.2; x ? cx.lineTo(x, y) : cx.moveTo(x, y); }
+  cx.stroke(); cx.shadowBlur = 0;
+};
+const tick = () => { off += 0.9; drawScope(); if (!reduce) requestAnimationFrame(tick); };
+const scopeRO = new ResizeObserver(drawScope); scopeRO.observe(cv); tick();
+
+/* skills pinout */
+const SK = [
+  { n: "Programming", ev: "Firmware in Embedded C and C++ is my daily work; Python is part of my toolkit.", it: [["Embedded C","p"],["C++","p"],["Python","f"]] },
+  { n: "Microcontrollers", ev: "STM32 (ARM Cortex-M) and ESP32 in production; PIC/AVR in the power-monitoring project.", it: [["STM32","p"],["ARM Cortex-M","p"],["ESP32","p"],["PIC/AVR","j"]] },
+  { n: "RTOS & architecture", ev: "FreeRTOS firmware with 6+ prioritized tasks, keeping peak CPU utilization below 60%.", it: [["FreeRTOS","p"],["Task scheduling","p"],["Interrupt handling","p"],["Device drivers","p"],["Embedded system architecture","f"],["HAL development","f","Working exposure"],["Zephyr RTOS","f","Theoretical"]] },
+  { n: "Communication", ev: "Drivers I designed connect 8+ sensors and industrial devices at 99.8% reliability.", it: [["CAN","p"],["Modbus RTU","p"],["RS485","p"],["RS232","p"],["I2C","p"],["SPI","p"],["UART","p"],["ESP32 Wi-Fi connectivity","p"],["Ethernet","f","Familiarity"]] },
+  { n: "Hardware integration", ev: "DMA-assisted sampling brought measurement accuracy to ±2% and cut CPU overhead by 25%.", it: [["GPIO","p"],["ADC","p"],["PWM","p"],["Timers","p"],["DMA","p"],["Sensor interfacing","p"],["Board bring-up","p"],["PCB design (KiCad, OrCAD)","j"]] },
+  { n: "Debugging & testing", ev: "30+ hardware and firmware issues root-caused, recurring failures down 45%.", it: [["JTAG/SWD","p"],["Oscilloscope","p"],["Logic analyzer","p"],["Root-cause analysis","p"],["Functional testing & validation","p"],["Multimeter","f"]] },
+  { n: "Development tools", ev: "Git, code reviews and Cppcheck reduced post-release defects by 35%.", it: [["Git","p"],["Cppcheck","p"],["Code reviews","p"],["STM32CubeIDE","f"],["Keil µVision","f"]] }
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const pinBtn = (s, i) => `<button class="pin" role="tab" id="pin${i}" aria-selected="false" aria-controls="skillPanel" data-i="${i}"><span class="n">P${i + 1}</span><span>${esc(s.n)}</span></button>`;
+$("#pinsL").innerHTML = SK.slice(0, 4).map((s, i) => pinBtn(s, i)).join("");
+$("#pinsR").innerHTML = SK.slice(4).map((s, i) => pinBtn(s, i + 4)).join("");
+const pins = [...document.querySelectorAll(".pin")];
+const pick = i => { pins.forEach(p => p.setAttribute("aria-selected", p.dataset.i == i)); const s = SK[i];
+  $("#skTitle").textContent = s.n; $("#skEv").textContent = s.ev;
+  $("#skItems").innerHTML = s.it.map(([t, k, l]) => `<span class="item"><i class="d ${k}"></i>${esc(t)}${l ? `<em>${esc(l)}</em>` : ""}</span>`).join(""); };
+pins.forEach(p => p.addEventListener("click", () => pick(+p.dataset.i)));
+document.querySelector(".pinout").addEventListener("keydown", e => { const c = pins.findIndex(p => p.getAttribute("aria-selected") === "true");
+  if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); const n = (c + 1) % pins.length; pick(n); pins[n].focus(); }
+  if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); const n = (c - 1 + pins.length) % pins.length; pick(n); pins[n].focus(); } });
+pick(3);
+
+/* experience bars */
+const BARS = [["Recurring failures",45],["Interrupt response latency",35],["Post-release defects",35],["Board bring-up time",30],["CPU overhead (sampling)",25],["Integration rework",20]];
+$("#bars").innerHTML = BARS.map(([l, v]) => `<div class="bar"><span>${l}</span><span class="t"><i style="width:${v / 50 * 100}%"></i></span><span class="v">−${v}%</span></div>`).join("");
+
+/* project 1: control loops */
+$("#loops").innerHTML = [["Loop 1","P4",1],["Loop 2","P3",.8],["Loop 3","P2",.6],["Loop 4","P1",.45]].map(([n, p, o], i) =>
+  `<rect x="${178 + i * 53}" y="98" width="46" height="96" rx="4" fill="rgba(217,191,140,${.06 + o * .14})" stroke="#d9bf8c" stroke-opacity="${o}"/><text x="${201 + i * 53}" y="140" text-anchor="middle" style="font-size:11px">${n}</text><text x="${201 + i * 53}" y="158" text-anchor="middle" style="fill:#c8c2b4;font-size:11px">${p}</text>`).join("") +
+  `<text x="178" y="194" dy="-4" style="font-size:10px;fill:#827d73"></text>`;
+
+/* project 2: branches */
+$("#branches").innerHTML = [0,1,2,3,4].map(i => { const y = 60 + i * 44;
+  return `<rect x="14" y="${y}" width="110" height="32" rx="5" fill="#141416" stroke="#2f2e2b"/><text x="69" y="${y + 20}" text-anchor="middle">Branch ${i + 1}</text><path d="M124 ${y + 16} H170" stroke="#d9bf8c" stroke-width="1.2" marker-end="url(#ar)"/>`; }).join("");
+
+/* project 3: ultrasonic sensors */
+$("#usonic").innerHTML = [0,1,2,3,4].map(i => { const y = 56 + i * 38;
+  return `<circle cx="180" cy="${y}" r="9" fill="#1a1a1c" stroke="#c8c2b4"/><path d="M194 ${y - 8} q8 8 0 16 M202 ${y - 12} q11 12 0 24" fill="none" stroke="#c8c2b4" stroke-opacity=".6"/><path d="M189 ${y} C215 ${y}, 220 155, 240 155" fill="none" stroke="#d9bf8c" stroke-opacity=".5" stroke-width="1"/>`; }).join("") + `<text x="168" y="250" style="font-size:11px;fill:#c8c2b4">US1–US5</text>`;
+
+/* lab: peripherals */
+$("#periph").innerHTML = ["GPIO","ADC","TIM/PWM","USART","SPI","I2C","CAN"].map((p, i) => { const y = 14 + i * 21;
+  return `<path d="M124 ${y + 9} H150" stroke="#2f2e2b"/><rect x="150" y="${y}" width="138" height="18" rx="3" fill="#1a1a1c" stroke="#2f2e2b"/><text x="160" y="${y + 13}">${p}</text>`; }).join("");
+/* lab: scope graticule + sine */
+let g = ""; for (let i = 1; i < 10; i++) g += `<path d="M${10 + i * 28} 10 V160"/>`; for (let i = 1; i < 6; i++) g += `<path d="M10 ${10 + i * 25} H290"/>`; $("#grat").innerHTML = g;
+let sp = ""; for (let x = 10; x <= 290; x += 4) sp += (x === 10 ? "M" : "L") + x + " " + (118 + Math.sin((x - 10) / 18) * 22).toFixed(1); $("#sine").setAttribute("d", sp);
+/* lab: SPI clock */
+let sc = "M48 116"; for (let x = 76; x < 280; x += 24) sc += ` H${x} V108 H${x + 12} V116`; sc += " H290"; $("#sclk").setAttribute("d", sc);
+/* lab: CAN nodes + frame */
+$("#cannodes").innerHTML = ["Node A","Node B","Node C","Node D"].map((n, i) => { const x = 40 + i * 62;
+  return `<path d="M${x + 22} 62 V30 M${x + 30} 72 V30" stroke="#2f2e2b"/><rect x="${x}" y="10" width="52" height="22" rx="4" fill="#1a1a1c" stroke="#2f2e2b"/><text x="${x + 26}" y="25" text-anchor="middle">${n}</text>`; }).join("");
+let fx = 10; $("#canframe").innerHTML = [["SOF",22],["ID",46],["RTR",26],["CTRL",34],["DATA",70],["CRC",36],["ACK",26],["EOF",20]].map(([n, w], i) => { const s = `<rect x="${fx}" y="116" width="${w}" height="26" fill="${i === 4 ? "#3a3120" : "#1a1a1c"}" stroke="#2f2e2b"/><text x="${fx + w / 2}" y="133" text-anchor="middle" style="font-size:9px">${n}</text>`; fx += w; return s; }).join("") + `<text x="10" y="160" style="font-size:9px">CAN 2.0A frame</text>`;
+/* lab: gantt */
+const rows = ["ISR","High","Med","Low","Idle"], blocks = [[0,64,72],[1,72,112],[2,20,64],[2,112,150],[3,150,200],[1,200,226],[3,226,250],[4,0,20],[4,250,290]];
+$("#gantt").innerHTML = rows.map((r, i) => `<text x="8" y="${30 + i * 26}">${r}</text><path d="M48 ${34 + i * 26} H290" stroke="#1c1c1e"/>`).join("") +
+  blocks.map(([r, a, b]) => `<rect x="${48 + a * .83}" y="${18 + r * 26}" width="${(b - a) * .83}" height="16" rx="2" fill="${r === 0 ? "#c9876b" : r === 1 ? "#d9bf8c" : r === 2 ? "#c8c2b4" : r === 3 ? "#7a6440" : "#2f2e2b"}"/>`).join("") +
+  `<path d="M${48 + 64 * .83} 152 V14" stroke="#c9876b" stroke-dasharray="2 3"/><text x="${52 + 64 * .83}" y="160" style="font-size:9px;fill:#c9876b">IRQ</text>` +
+  [0,1,2,3,4,5].map(i => `<path d="M${48 + i * 48} 146 V152" stroke="#827d73"/>`).join("") + `<text x="230" y="160" style="font-size:9px">tick</text>`;
+/* lab: pcb */
+let pc = ""; for (let i = 0; i < 6; i++) { const y = 58 + i * 10; pc += `<path d="M118 ${y} H${96 - i * 4} L${70 - i * 4} ${y + 30 + i * 6} H24" fill="none" stroke="#d6b35a" stroke-width="2" stroke-opacity=".85"/><path d="M180 ${y} H${210 + i * 4} L${236 + i * 4} ${y - 30} H280" fill="none" stroke="#d6b35a" stroke-width="2" stroke-opacity=".85"/>`; }
+for (let i = 0; i < 5; i++) pc += `<path d="M${128 + i * 11} 114 V${130 + i * 4}" stroke="#c8c2b4" stroke-width="2"/><circle cx="${128 + i * 11}" cy="${132 + i * 4}" r="3.2" fill="#0b2a22" stroke="#d6b35a" stroke-width="1.6"/>`;
+for (let i = 0; i < 6; i++) pc += `<rect x="16" y="${82 + i * 12}" width="10" height="8" fill="#d6b35a"/><rect x="274" y="${22 + i * 12}" width="10" height="8" fill="#d6b35a"/>`;
+pc += `<text x="149" y="88" text-anchor="middle" style="fill:#9a9a9a">U1</text>`; $("#pcb").innerHTML = pc;
+/* lab: modbus */
+$("#mbslaves").innerHTML = ["ID 1","ID 2","ID 3"].map((n, i) => { const x = 120 + i * 58; return `<path d="M${x + 20} 96 V60 M${x + 28} 104 V60" stroke="#2f2e2b"/><rect x="${x}" y="22" width="48" height="38" rx="5" fill="#1a1a1c" stroke="#2f2e2b"/><text x="${x + 24}" y="45" text-anchor="middle">${n}</text>`; }).join("");
+fx = 10; $("#mbframe").innerHTML = [["Addr",44],["Func",44],["Data",110],["CRC",50]].map(([n, w]) => { const s = `<rect x="${fx}" y="122" width="${w}" height="26" fill="#1a1a1c" stroke="#2f2e2b"/><text x="${fx + w / 2}" y="139" text-anchor="middle" style="font-size:10px">${n}</text>`; fx += w; return s; }).join("") + `<text x="10" y="162" style="font-size:9px">Modbus RTU frame</text>`;
+
+/* GitHub card from config */
+if (CONFIG.github && /^https:\/\//.test(CONFIG.github)) {
+  const a = document.createElement("a"); a.className = "ch"; a.href = CONFIG.github; a.target = "_blank"; a.rel = "noopener";
+  a.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 015 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0012 2z"/></svg><div><small>GitHub</small><span></span></div>`;
+  a.querySelector("span").textContent = CONFIG.github.replace(/^https:\/\//, ""); $("#channels").appendChild(a);
+}
+
+/* copy email */
+$("#copyMail").addEventListener("click", async () => { try { await navigator.clipboard.writeText(CONFIG.email); toast("Email address copied"); } catch { toast(CONFIG.email); } });
+
+/* resume download: normal link on a hosted site; uses the viewer's download capability inside Claude */
+let dl = null;
+(async () => { try { dl = await window.claude?.use?.("downloads"); } catch { dl = null; } })();
+document.querySelectorAll("[data-resume]").forEach(a => a.addEventListener("click", async e => {
+  if (!dl) return;
+  e.preventDefault();
+  try { const b = await (await fetch(a.getAttribute("href"))).blob();
+    await dl.save({ filename: "Nihal_Kumanali_Resume.pdf", data: b }); toast("Resume download started");
+  } catch { toast("The download was cancelled or blocked."); }
+}));
+
+/* contact form */
+const f = $("#cform"), msg = $("#formMsg");
+const fields = [["cName","eName",v => v.trim().length > 1 || "Please enter your name."],["cEmail","eEmail",v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) || "Please enter a valid email address."],["cMsg","eMsg",v => v.trim().length > 9 || "Please write a short message (10+ characters)."]];
+const check = () => { let ok = true; fields.forEach(([id, eid, fn]) => { const el = document.getElementById(id), r = fn(el.value); el.setAttribute("aria-invalid", r !== true); document.getElementById(eid).textContent = r === true ? "" : r; if (r !== true && ok) { ok = false; el.focus(); } }); return ok; };
+f.addEventListener("submit", async e => {
+  e.preventDefault(); msg.className = ""; msg.textContent = "";
+  if ($("#cHp").value) return;
+  if (!check()) return;
+  const data = { name: $("#cName").value.trim(), email: $("#cEmail").value.trim(), company: $("#cOrg").value.trim(), topic: $("#cType").value, message: $("#cMsg").value.trim() };
+  if (CONFIG.formEndpoint) {
+    const btn = $("#cSend"); btn.disabled = true; btn.textContent = "Sending…";
+    try { const r = await fetch(CONFIG.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
+      if (!r.ok) throw 0; f.reset(); msg.className = "ok"; msg.textContent = "Thanks, your message was sent. I'll get back to you soon.";
+    } catch { msg.className = "bad"; msg.textContent = "Sending failed. Please email " + CONFIG.email + " directly."; }
+    btn.disabled = false; btn.textContent = "Send message"; return;
+  }
+  const subject = `${data.topic}: ${data.name}${data.company ? " (" + data.company + ")" : ""}`;
+  const body = `${data.message}\n\n${data.name}\n${data.email}${data.company ? "\n" + data.company : ""}`;
+  location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  msg.className = "ok"; msg.textContent = "Your email app should open with the message filled in. If it doesn't, write to " + CONFIG.email + ".";
+});
+
+/* ================= MOTION LAYER ================= */
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* marquee */
+const TECH = ["Embedded C","C++","STM32","ARM Cortex-M","ESP32","FreeRTOS","CAN","Modbus RTU","RS485","SPI","I2C","UART","DMA","JTAG/SWD","Oscilloscope","Logic Analyzer","KiCad","Git","Cppcheck"];
+$("#marq").innerHTML = [...TECH, ...TECH].map(t => `<span>${t}</span>`).join("");
+
+/* scroll progress + cursor glow */
+const prog = $("#prog"), glow = $("#glowc");
+addEventListener("scroll", () => { const h = document.documentElement; prog.style.transform = `scaleX(${h.scrollTop / (h.scrollHeight - h.clientHeight)})`; }, { passive: true });
+addEventListener("pointermove", e => { glow.style.left = e.clientX + "px"; glow.style.top = e.clientY + "px"; }, { passive: true });
+
+/* spotlight follow */
+document.querySelectorAll(".spot").forEach(el => el.addEventListener("pointermove", e => { const r = el.getBoundingClientRect(); el.style.setProperty("--mx", (e.clientX - r.left) + "px"); el.style.setProperty("--my", (e.clientY - r.top) + "px"); }));
+
+/* role typewriter */
+const ROLES = ["Embedded Software Engineer","Firmware Developer","Embedded Systems & Industrial IoT","STM32 · FreeRTOS · CAN"];
+const roleEl = $("#roleTxt");
+if (!RM) { let ri = 0, ci = ROLES[0].length, del = true;
+  const step = () => { const w = ROLES[ri];
+    if (del) { ci--; if (ci <= 0) { del = false; ri = (ri + 1) % ROLES.length; } }
+    else { ci++; if (ci >= ROLES[ri].length) { del = true; roleEl.textContent = ROLES[ri]; return setTimeout(step, 2200); } }
+    roleEl.textContent = (del ? w : ROLES[ri]).slice(0, Math.max(ci, 0)); setTimeout(step, del ? 28 : 55); };
+  setTimeout(step, 2600); }
+
+/* hero PCB network with travelling current pulses */
+const net = $("#net"), nx = net.getContext("2d");
+let paths = [], pulses = [], mouse = { x: -999, y: -999 };
+const buildNet = () => {
+  const r = devicePixelRatio || 1, W = net.clientWidth, H = net.clientHeight;
+  net.width = W * r; net.height = H * r; nx.setTransform(r, 0, 0, r, 0, 0);
+  let sd = 11; const rr = () => (sd = sd * 16807 % 2147483647) / 2147483647;
+  paths = []; const G = 28, n = Math.round(W * H / 26000);
+  for (let i = 0; i < n; i++) {
+    let x = Math.round(rr() * W / G) * G, y = Math.round(rr() * H / G) * G; const pts = [[x, y]];
+    for (let k = 0; k < 2 + Math.floor(rr() * 3); k++) { const L = G * (2 + Math.floor(rr() * 5)), d = Math.floor(rr() * 4);
+      if (d === 0) x += L; else if (d === 1) y += L; else if (d === 2) { x += L; y += L; } else { x += L; y -= L; } pts.push([x, y]); }
+    let len = 0; for (let k = 1; k < pts.length; k++) len += Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]);
+    paths.push({ pts, len });
+  }
+  pulses = paths.map((p, i) => ({ p, t: rr() * p.len, v: 40 + rr() * 90, on: rr() > .35 }));
+};
+const ptAt = (p, d) => { for (let k = 1; k < p.pts.length; k++) { const [ax, ay] = p.pts[k - 1], [bx, by] = p.pts[k], l = Math.hypot(bx - ax, by - ay); if (d <= l) return [ax + (bx - ax) * d / l, ay + (by - ay) * d / l]; d -= l; } return p.pts[p.pts.length - 1]; };
+let last = performance.now();
+const drawNet = now => {
+  const dt = Math.min((now - last) / 1000, .05); last = now;
+  const W = net.clientWidth, H = net.clientHeight; nx.clearRect(0, 0, W, H);
+  for (const p of paths) { const [ex, ey] = p.pts[p.pts.length - 1], near = Math.hypot(ex - mouse.x, ey - mouse.y) < 160;
+    nx.strokeStyle = near ? "rgba(217,191,140,.35)" : "rgba(70,66,58,.28)"; nx.lineWidth = 1.2; nx.beginPath();
+    p.pts.forEach(([x, y], k) => k ? nx.lineTo(x, y) : nx.moveTo(x, y)); nx.stroke();
+    nx.beginPath(); nx.arc(ex, ey, 3, 0, 7); nx.strokeStyle = near ? "rgba(217,191,140,.8)" : "rgba(110,100,80,.5)"; nx.stroke(); }
+  for (const q of pulses) { if (!q.on) continue; q.t += q.v * dt; if (q.t > q.p.len + 40) q.t = -20;
+    for (let j = 0; j < 8; j++) { const d = q.t - j * 4; if (d < 0 || d > q.p.len) continue; const [x, y] = ptAt(q.p, d);
+      nx.fillStyle = `rgba(239,220,180,${(1 - j / 8) * .9})`; nx.beginPath(); nx.arc(x, y, 2.2 - j * .2, 0, 7); nx.fill(); } }
+  if (!RM) requestAnimationFrame(drawNet);
+};
+const netRO = new ResizeObserver(buildNet); netRO.observe(net); buildNet(); requestAnimationFrame(drawNet);
+$(".hero").addEventListener("pointermove", e => { const r = net.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; });
+
+/* portrait parallax + badge float */
+const bench = $(".hero"), pimg = $(".hero-bg img"), badges = document.querySelectorAll(".stage .badge");
+if (!RM && matchMedia("(hover:hover)").matches) bench.addEventListener("pointermove", e => { const r = bench.getBoundingClientRect(), dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5;
+  pimg.style.translate = `${dx * -14}px ${dy * -8}px`; badges.forEach((b, i) => b.style.translate = `${dx * (14 + i * 8)}px ${dy * (10 + i * 6)}px`); });
+
+/* 3D tilt on lab cards */
+if (!RM && matchMedia("(hover:hover)").matches) document.querySelectorAll(".card,.result div").forEach(c => {
+  c.style.transformStyle = "preserve-3d";
+  c.addEventListener("pointermove", e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = `perspective(800px) rotateX(${-y * 7}deg) rotateY(${x * 9}deg) translateY(-3px)`; });
+  c.addEventListener("pointerleave", () => c.style.transform = ""); });
+
+/* magnetic buttons */
+if (!RM && matchMedia("(hover:hover)").matches) document.querySelectorAll(".btn").forEach(b => {
+  b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px,${(e.clientY - r.top - r.height / 2) * .25}px)`; });
+  b.addEventListener("pointerleave", () => b.style.transform = ""); });
+
+/* counters */
+const countUp = el => { const to = +el.dataset.count, dec = +(el.dataset.dec || 0), t0 = performance.now(), D = 1400;
+  const f = n => { const k = Math.min((n - t0) / D, 1), e = 1 - (1 - k) ** 3; el.textContent = (to * e).toFixed(dec); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+document.querySelectorAll(".figs b,.result b").forEach(b => { const m = b.textContent.match(/^([^\d]*)([\d.]+)(.*)$/); if (m && !b.textContent.includes("→")) b.innerHTML = `${m[1]}<var data-count="${m[2]}" data-dec="${(m[2].split(".")[1] || "").length}">${m[2]}</var>${m[3]}`; });
+
+
+/* ================= PREMIUM LAYER ================= */
+/* boot sequence */
+const root = document.documentElement;
+if (root.classList.contains("js-boot")) {
+  const L = [["Reset_Handler()", ""],["SystemInit()", "OK"],["HAL_Init()", "OK"],["MX_GPIO_Init()", "OK"],["MX_CAN1_Init()", "OK"],["MX_USART2_UART_Init()", "OK"],["osKernelStart()", "RUNNING"]];
+  const log = $("#bootLog"), bar = $("#bootBar"); let k = 0;
+  const pad = t => t + " " + ".".repeat(Math.max(2, 26 - t.length)) + " ";
+  const nextLine = () => {
+    if (k < L.length) { const [t, r] = L[k]; log.innerHTML += `<em>&gt;</em> ${t.length && r ? pad(t) + `<b>${r}</b>` : t}\n`; k++; bar.style.width = (k / L.length * 100) + "%"; setTimeout(nextLine, 150); }
+    else { log.innerHTML += `<em>&gt;</em> portfolio ready_`; setTimeout(() => { root.classList.add("booted"); try { sessionStorage.setItem("nk-booted", "1"); } catch {} window.dispatchEvent(new Event("nk-booted")); }, 380); }
+  };
+  setTimeout(nextLine, 200);
+}
+const afterBoot = fn => root.classList.contains("js-boot") && !root.classList.contains("booted") ? addEventListener("nk-booted", () => setTimeout(fn, 250), { once: true }) : fn();
+
+/* smooth inertial scroll */
+let lenis = null;
+if (window.Lenis && !RM) {
+  lenis = new Lenis({ lerp: .09, smoothWheel: true });
+  if (window.gsap && window.ScrollTrigger) { lenis.on("scroll", ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
+  else { const lr = t => { lenis.raf(t); requestAnimationFrame(lr); }; requestAnimationFrame(lr); }
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => { const id = a.getAttribute("href"); const t = id === "#top" ? 0 : document.querySelector(id); if (t === null) return; e.preventDefault(); lenis.scrollTo(t, { offset: -70, duration: 1.4 }); }));
+}
+
+/* custom cursor */
+if (matchMedia("(hover:hover) and (pointer:fine)").matches && !RM) {
+  const cd = $("#cur"), cr = $("#curR"); let tx = -100, ty = -100, rx = -100, ry = -100;
+  root.classList.add("has-cur");
+  addEventListener("pointermove", e => { tx = e.clientX; ty = e.clientY; cd.style.transform = `translate(${tx}px,${ty}px)`; }, { passive: true });
+  const loop = () => { rx += (tx - rx) * .18; ry += (ty - ry) * .18; cr.style.transform = `translate(${rx}px,${ry}px)`; requestAnimationFrame(loop); }; loop();
+  document.addEventListener("pointerover", e => cr.classList.toggle("hov", !!e.target.closest("a,button,.pin,.card,input,textarea,select")));
+  document.addEventListener("pointerleave", () => { cd.style.opacity = cr.style.opacity = 0; });
+  document.addEventListener("pointerenter", () => { cd.style.opacity = cr.style.opacity = ""; });
+}
+
+/* decoding headings */
+const GL = "01<>/{}[]#$%&*+=_ABCDEF";
+const decode = el => { const fin = el.dataset.final; let f = 0; const tot = 26;
+  const run = () => { f++; el.textContent = fin.split("").map((c, i) => c === " " || i < (f / tot) * fin.length ? c : GL[Math.floor(Math.random() * GL.length)]).join(""); if (f < tot) requestAnimationFrame(run); else el.textContent = fin; }; run(); };
+const h2s = document.querySelectorAll(".band h2");
+h2s.forEach(h => { h.dataset.final = h.textContent; h.setAttribute("aria-label", h.textContent); });
+const decObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { decObs.unobserve(e.target); if (!RM) decode(e.target); } }), { threshold: .6 });
+h2s.forEach(h => decObs.observe(h));
+
+/* gold signal traces between sections */
+document.querySelectorAll(".band:not(.hero)").forEach(b => { const t = document.createElement("div"); t.className = "trace"; t.setAttribute("aria-hidden", "true"); t.innerHTML = "<i></i><i></i>"; b.prepend(t); });
+const trObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); trObs.unobserve(e.target); } }), { rootMargin: "0px 0px -15% 0px" });
+document.querySelectorAll(".trace").forEach(t => trObs.observe(t));
+
+/* sheen on first headline line (after intro) */
+const sheenOn = () => { const l1 = document.querySelector("#h1 .l1"); if (l1) { l1.textContent = l1.textContent; l1.classList.add("sheen"); } };
+
+/* GSAP choreography (page stays fully readable if GSAP is unavailable) */
+if (window.gsap && window.ScrollTrigger && !RM) {
+  gsap.registerPlugin(ScrollTrigger);
+  /* headline word stagger */
+  $("#h1").querySelectorAll("span").forEach(sp => { sp.innerHTML = sp.textContent.split(" ").map(w => `<span class="w">${w}</span>`).join(" "); });
+  const tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out" }, onComplete: sheenOn });
+  afterBoot(() => tl.play());
+  tl.from(".status", { y: 16, opacity: 0, duration: .6 })
+    .from("#h1 .w", { y: 40, opacity: 0, rotateX: -50, transformOrigin: "50% 100%", duration: .8, stagger: .06 }, "-=.3")
+    .from(".role,.hero .lede", { y: 18, opacity: 0, duration: .7, stagger: .12 }, "-=.5")
+    .from(".ctas .btn", { y: 18, opacity: 0, duration: .5, stagger: .08 }, "-=.4")
+    .from(".ind > div", { y: 20, opacity: 0, duration: .5, stagger: .08 }, "-=.3")
+    .from(".badge", { scale: .6, opacity: 0, duration: .7, stagger: .15, ease: "back.out(1.8)" }, "-=.6")
+    .from(".scope", { y: 30, opacity: 0, duration: .7 }, "-=.6");
+  gsap.set(".hero-bg img", { opacity: 0, scale: 1.15 }); afterBoot(() => gsap.to(".hero-bg img", { opacity: 1, scale: 1, duration: 1.8, ease: "power2.out" }));
+  afterBoot(() => setTimeout(() => document.querySelectorAll(".ind [data-count],.badge [data-count]").forEach(countUp), 900));
+  gsap.to(".badge", { y: "+=10", duration: 2.6, repeat: -1, yoyo: true, ease: "sine.inOut", stagger: .6, delay: 2 });
+  gsap.to("#bigword", { xPercent: -35, ease: "none", scrollTrigger: { trigger: ".lab", start: "top bottom", end: "bottom top", scrub: true } });
+  gsap.to(".hero-bg", { yPercent: 12, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+
+  /* generic reveals */
+  const rev = (sel, vars = {}) => document.querySelectorAll(sel).forEach(el => gsap.from(el, { y: 40, opacity: 0, duration: .9, ease: "power3.out", ...vars, scrollTrigger: { trigger: el, start: "top 88%" } }));
+  rev(".sec-head h2"); rev(".sec-head .lede", { delay: .1 }); rev(".about-text p", { y: 24 }); rev(".facts"); rev(".pinout", { x: -40, y: 0 }); rev(".detail", { x: 40, y: 0 });
+  rev(".tl-body h3"); rev(".career h2"); rev(".loc", { x: 40, y: 0 }); rev("form", { y: 30 }); rev(".cs h3"); rev(".cs .two");
+  const grp = (box, items, vars = {}) => document.querySelectorAll(box).forEach(b => gsap.from(b.querySelectorAll(items), { y: 30, opacity: 0, duration: .7, stagger: .08, ease: "power3.out", ...vars, scrollTrigger: { trigger: b, start: "top 85%" } }));
+  grp(".approach", "div"); grp(".duties", ".duty"); grp(".cards", ".card", { y: 50, stagger: .07 }); grp(".interests", "span", { y: 14, stagger: .05 }); grp(".channels", ".ch", { x: -24, y: 0 }); grp(".stack", ".tag", { y: 10, stagger: .04 });
+  /* timeline line draw */
+  document.querySelectorAll(".tl-body").forEach(b => gsap.from(b, { "--tlh": 0, borderLeftColor: "rgba(40,64,90,0)", duration: 1.2, scrollTrigger: { trigger: b, start: "top 80%" } }));
+  /* bars + counters */
+  gsap.from(".bar .t i", { width: 0, duration: 1.4, ease: "power3.out", stagger: .1, scrollTrigger: { trigger: "#bars", start: "top 85%" } });
+  document.querySelectorAll(".figs [data-count],.result [data-count]").forEach(el => ScrollTrigger.create({ trigger: el, start: "top 90%", once: true, onEnter: () => countUp(el) }));
+  /* schematic draw-on for project + lab diagrams */
+  document.querySelectorAll(".diagram svg, .card svg").forEach(svg => {
+    const lines = svg.querySelectorAll("path,rect,circle");
+    lines.forEach(l => { let L = 0; try { L = l.getTotalLength(); } catch {} if (L) { l.style.strokeDasharray = L; l.style.strokeDashoffset = L; } });
+    const txt = svg.querySelectorAll("text");
+    gsap.set(txt, { opacity: 0 });
+    ScrollTrigger.create({ trigger: svg, start: "top 85%", once: true, onEnter: () => {
+      gsap.to(lines, { strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut", stagger: .012, onComplete: () => lines.forEach(l => { if (!l.classList.contains("wave")) l.style.strokeDasharray = ""; }) });
+      gsap.to(txt, { opacity: 1, duration: .5, stagger: .015, delay: .5 }); } });
+  });
+  /* project visuals slide in */
+  document.querySelectorAll(".proj").forEach((p, i) => gsap.from(p.querySelector(".vis"), { x: i % 2 ? 60 : -60, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: p, start: "top 80%" } }));
+} else { sheenOn(); document.querySelectorAll("[data-count]").forEach(el => el.textContent = (+el.dataset.count).toFixed(+(el.dataset.dec || 0))); }
+
+/* live data packets on project diagrams (SVG animateMotion) */
+if (!RM) {
+  const packets = [["#p-control svg", ["M122 124 H150","M410 192 H438","M220 248 V290 H67 V148","M340 248 V300 H493 V216"]],["#p-power svg", ["M124 76 H170","M124 164 H170","M124 252 H170","M266 160 H300","M430 205 H470 V110 H500"]],["#p-rpas svg", ["M189 56 C215 56, 220 155, 240 155","M189 132 C215 132, 220 155, 240 155","M189 208 C215 208, 220 155, 240 155","M370 205 H410"]]];
+  packets.forEach(([sel, ds]) => { const svg = document.querySelector(sel); if (!svg) return;
+    ds.forEach((d, i) => { const c = document.createElementNS(NS, "circle"); c.setAttribute("r", "3.5"); c.setAttribute("fill", "#efdcb4"); c.setAttribute("style", "filter:drop-shadow(0 0 4px #d9bf8c)");
+      const am = document.createElementNS(NS, "animateMotion"); am.setAttribute("dur", (1.6 + i * .3) + "s"); am.setAttribute("repeatCount", "indefinite"); am.setAttribute("path", d); am.setAttribute("begin", (i * .4) + "s");
+      c.appendChild(am); svg.appendChild(c); }); });
+}
+
+fields.forEach(([id]) => document.getElementById(id).addEventListener("input", e => { if (e.target.getAttribute("aria-invalid") === "true") check(); }));
+}
+</script>
+</body>
+</html>
