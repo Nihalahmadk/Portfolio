@@ -11,10 +11,18 @@
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Nihal Kumanali, Embedded Software Engineer">
 <meta property="og:description" content="Firmware for STM32 and ESP32, FreeRTOS, industrial communication and hardware-software integration.">
-<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image" content="https://nihal-kumanali.vercel.app/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nihal Kumanali, Embedded Software Engineer">
+<meta property="og:url" content="https://nihal-kumanali.vercel.app/">
+<meta property="og:site_name" content="Nihal Kumanali">
+<link rel="canonical" href="https://nihal-kumanali.vercel.app/">
+<meta name="twitter:image" content="https://nihal-kumanali.vercel.app/assets/og.jpg">
+<meta name="twitter:title" content="Nihal Kumanali, Embedded Software Engineer">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='6' width='20' height='20' rx='3' fill='%23111113' stroke='%23d9bf8c' stroke-width='2'/%3E%3Cpath d='M10 2v4M16 2v4M22 2v4M10 26v4M16 26v4M22 26v4M2 10h4M2 16h4M2 22h4M26 10h4M26 16h4M26 22h4' stroke='%23d9bf8c' stroke-width='2'/%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Nihal Kumanali","jobTitle":"Embedded Software Engineer","worksFor":{"@type":"Organization","name":"ElectroSal Hi-Tech Pvt. Ltd."},"address":{"@type":"PostalAddress","addressLocality":"Pune","addressCountry":"IN"},"email":"mailto:nihalahmadkumanali@gmail.com","sameAs":["https://www.linkedin.com/in/nihal-kumanali","https://github.com/Nihalahmadk"],"alumniOf":"Hirasugar Institute of Technology","knowsAbout":["Embedded C","C++","STM32","ARM Cortex-M","ESP32","FreeRTOS","CAN","Modbus RTU","RS485","Firmware debugging"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Nihal Kumanali","url":"https://nihal-kumanali.vercel.app/","image":"https://nihal-kumanali.vercel.app/assets/og.jpg","jobTitle":"Embedded Software Engineer","worksFor":{"@type":"Organization","name":"ElectroSal Hi-Tech Pvt. Ltd."},"address":{"@type":"PostalAddress","addressLocality":"Pune","addressCountry":"IN"},"email":"mailto:nihalahmadkumanali@gmail.com","sameAs":["https://www.linkedin.com/in/nihal-kumanali","https://github.com/Nihalahmadk"],"alumniOf":"Hirasugar Institute of Technology","knowsAbout":["Embedded C","C++","STM32","ARM Cortex-M","ESP32","FreeRTOS","CAN","Modbus RTU","RS485","Firmware debugging"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -923,34 +931,31 @@ f.addEventListener("submit", async e => {
     location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
   const EJ = CONFIG.emailjs || {};
+  const btn = $("#cSend"); btn.disabled = true; btn.textContent = "Sending…";
+  const done = () => { btn.disabled = false; btn.textContent = "Send message"; };
+  let ejError = "";
   if (EJ.publicKey && EJ.serviceId && EJ.templateId) {
-    const btn = $("#cSend"); btn.disabled = true; btn.textContent = "Sending…";
     try {
       const lib = await loadEmailJS();
       await lib.send(EJ.serviceId, EJ.templateId, { name: data.name, email: data.email, from_name: data.name, reply_to: data.email, company: data.company || "-", title: data.topic, topic: data.topic, message: data.message, time: new Date().toLocaleString() }, { publicKey: EJ.publicKey });
-      f.reset(); msg.className = "ok"; msg.textContent = "Thanks! Your message has been sent. I'll get back to you soon.";
+      f.reset(); msg.className = "ok"; msg.textContent = "Thanks! Your message has been sent. I'll get back to you soon."; done(); return;
     } catch (err) {
-      msg.className = "bad"; msg.textContent = "Couldn't send from here. Opening your email app instead; you can also write to " + CONFIG.email + ".";
-      openMail();
+      ejError = (err && (err.text || err.message)) ? `EmailJS ${err.status || ""} ${err.text || err.message}`.trim() : "EmailJS error";
+      console.warn("[contact] " + ejError);
     }
-    btn.disabled = false; btn.textContent = "Send message"; return;
   }
   if (CONFIG.formEndpoint) {
-    const btn = $("#cSend"); btn.disabled = true; btn.textContent = "Sending…";
     try {
       const r = await fetch(CONFIG.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({ name: data.name, email: data.email, company: data.company || "-", topic: data.topic, message: data.message, _subject: `Portfolio: ${data.topic} from ${data.name}`, _replyto: data.email, _template: "table", _captcha: "false" }) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || String(j.success) === "false") throw new Error(j.message || "failed");
-      f.reset(); msg.className = "ok"; msg.textContent = "Thanks! Your message has been sent. I'll get back to you soon.";
-    } catch (err) {
-      msg.className = "bad"; msg.textContent = "Couldn't send from here. Opening your email app instead; you can also write to " + CONFIG.email + ".";
-      openMail();
-    }
-    btn.disabled = false; btn.textContent = "Send message"; return;
+      f.reset(); msg.className = "ok"; msg.textContent = "Thanks! Your message has been sent. I'll get back to you soon." + (ejError ? ` (sent via backup; ${ejError})` : ""); done(); return;
+    } catch (err) { console.warn("[contact] backup failed", err); }
   }
+  done();
+  msg.className = "bad"; msg.textContent = "Couldn't send from here. Opening your email app instead; you can also write to " + CONFIG.email + "." + (ejError ? ` [${ejError}]` : "");
   openMail();
-  msg.className = "ok"; msg.textContent = "Your email app should open with the message filled in. If it doesn't, write to " + CONFIG.email + ".";
 });
 
 /* ================= MOTION LAYER ================= */
